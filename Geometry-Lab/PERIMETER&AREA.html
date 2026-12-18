@@ -1650,6 +1650,39 @@
     // SOLVER - GENERATE PROBLEM
     // ============================================
     
+    // Integer shapes that are geometrically valid. Each triple is a Pythagorean triple:
+    // triangle: [half base, height, leg]; trapezium: [horizontal offset, height, leg].
+    // Using a triple keeps the drawn height and leg lengths consistent with each other.
+    const ISO_TRIPLES = {
+        easy:   [[3, 4, 5], [6, 8, 10], [5, 12, 13]],
+        medium: [[8, 15, 17], [9, 12, 15], [12, 16, 20]],
+        hard:   [[15, 20, 25], [7, 24, 25], [10, 24, 26]]
+    };
+    const TOP_RANGES = { easy: [4, 9], medium: [6, 12], hard: [10, 20] };
+    const TIERS = ['easy', 'medium', 'hard'];
+
+    function pickTriple(tier) {
+        const list = ISO_TRIPLES[tier];
+        return list[Math.floor(Math.random() * list.length)];
+    }
+
+    function isoTriangle(tier) {
+        const [halfBase, height, leg] = pickTriple(tier);
+        return { base: 2 * halfBase, height: height, side: leg };
+    }
+
+    function isoTrapezium(tier) {
+        const [offset, height, leg] = pickTriple(tier);
+        const [lo, hi] = TOP_RANGES[tier];
+        const top = Math.floor(Math.random() * (hi - lo + 1)) + lo;
+        return { top: top, bottom: top + 2 * offset, height: height, side: leg };
+    }
+
+    // Answers are compared with a small relative tolerance, not a fixed ±1.
+    function isClose(value, expected) {
+        return Math.abs(value - expected) <= Math.max(0.05, Math.abs(expected) * 0.01);
+    }
+
     function generateSolver(shape) {
         // Update button states safely
         const buttons = document.querySelectorAll('#solver .shape-btn');
@@ -1697,10 +1730,11 @@
                 break;
                 
             case 'triangle':
-                currentProblem.values.base = Math.floor(Math.random() * 8) + 5; // 5-13
-                currentProblem.values.height = Math.floor(Math.random() * 6) + 4; // 4-10
-                currentProblem.values.side1 = Math.floor(Math.random() * 5) + 6; // 6-11
-                currentProblem.values.side2 = Math.floor(Math.random() * 5) + 6; // 6-11
+                const triSpec = isoTriangle(TIERS[Math.floor(Math.random() * TIERS.length)]);
+                currentProblem.values.base = triSpec.base;
+                currentProblem.values.height = triSpec.height;
+                currentProblem.values.side1 = triSpec.side;
+                currentProblem.values.side2 = triSpec.side;
                 currentProblem.correctAnswers.perimeter = currentProblem.values.base + currentProblem.values.side1 + currentProblem.values.side2;
                 currentProblem.correctAnswers.area = 0.5 * currentProblem.values.base * currentProblem.values.height;
                 document.getElementById('problemDisplay').innerHTML = `
@@ -1714,11 +1748,12 @@
                 break;
                 
             case 'trapezium':
-                currentProblem.values.topSide = Math.floor(Math.random() * 5) + 4; // 4-9
-                currentProblem.values.bottomSide = Math.floor(Math.random() * 6) + 8; // 8-14
-                currentProblem.values.height = Math.floor(Math.random() * 5) + 5; // 5-10
-                currentProblem.values.side1 = Math.floor(Math.random() * 4) + 6; // 6-10
-                currentProblem.values.side2 = Math.floor(Math.random() * 4) + 6; // 6-10
+                const trapSpec = isoTrapezium(TIERS[Math.floor(Math.random() * TIERS.length)]);
+                currentProblem.values.topSide = trapSpec.top;
+                currentProblem.values.bottomSide = trapSpec.bottom;
+                currentProblem.values.height = trapSpec.height;
+                currentProblem.values.side1 = trapSpec.side;
+                currentProblem.values.side2 = trapSpec.side;
                 currentProblem.correctAnswers.perimeter = currentProblem.values.topSide + currentProblem.values.bottomSide + currentProblem.values.side1 + currentProblem.values.side2;
                 currentProblem.correctAnswers.area = 0.5 * (currentProblem.values.topSide + currentProblem.values.bottomSide) * currentProblem.values.height;
                 document.getElementById('problemDisplay').innerHTML = `
@@ -2395,9 +2430,7 @@
             correct = currentProblem.correctAnswers.perimeter;
         }
         
-        const tolerance = 1;
-        
-        if (Math.abs(input - correct) < tolerance) {
+        if (isClose(input, correct)) {
             feedback.className = 'feedback success';
             feedback.innerHTML = '<span class="feedback-icon">✓</span> Betul! Excellent!';
             feedback.style.display = 'flex';
@@ -2428,9 +2461,8 @@
         const input = parseFloat(document.getElementById('step2Input').value);
         const correct = currentProblem.correctAnswers.area;
         const feedback = document.getElementById('feedback2');
-        const tolerance = 1;
-        
-        if (Math.abs(input - correct) < tolerance) {
+
+        if (isClose(input, correct)) {
             feedback.className = 'feedback success';
             feedback.innerHTML = '<span class="feedback-icon">✓</span> Perfect! Semua betul! 🎉';
             feedback.style.display = 'flex';
@@ -2531,47 +2563,23 @@
                 break;
                 
             case 'triangle':
-                if (diff === 'easy') {
-                    question.values.base = Math.floor(Math.random() * 5) + 5; // 5-10
-                    question.values.height = Math.floor(Math.random() * 5) + 4; // 4-9
-                    question.values.side1 = Math.floor(Math.random() * 4) + 6; // 6-10
-                    question.values.side2 = Math.floor(Math.random() * 4) + 6; // 6-10
-                } else if (diff === 'medium') {
-                    question.values.base = Math.floor(Math.random() * 8) + 8; // 8-16
-                    question.values.height = Math.floor(Math.random() * 8) + 6; // 6-14
-                    question.values.side1 = Math.floor(Math.random() * 6) + 8; // 8-14
-                    question.values.side2 = Math.floor(Math.random() * 6) + 8; // 8-14
-                } else {
-                    question.values.base = Math.floor(Math.random() * 12) + 15; // 15-27
-                    question.values.height = Math.floor(Math.random() * 10) + 10; // 10-20
-                    question.values.side1 = Math.floor(Math.random() * 8) + 12; // 12-20
-                    question.values.side2 = Math.floor(Math.random() * 8) + 12; // 12-20
-                }
+                const pTri = isoTriangle(diff);
+                question.values.base = pTri.base;
+                question.values.height = pTri.height;
+                question.values.side1 = pTri.side;
+                question.values.side2 = pTri.side;
                 
                 question.answers.perimeter = question.values.base + question.values.side1 + question.values.side2;
                 question.answers.area = 0.5 * question.values.base * question.values.height;
                 break;
                 
             case 'trapezium':
-                if (diff === 'easy') {
-                    question.values.topSide = Math.floor(Math.random() * 4) + 4; // 4-8
-                    question.values.bottomSide = Math.floor(Math.random() * 5) + 8; // 8-13
-                    question.values.height = Math.floor(Math.random() * 4) + 4; // 4-8
-                    question.values.side1 = Math.floor(Math.random() * 3) + 5; // 5-8
-                    question.values.side2 = Math.floor(Math.random() * 3) + 5; // 5-8
-                } else if (diff === 'medium') {
-                    question.values.topSide = Math.floor(Math.random() * 6) + 6; // 6-12
-                    question.values.bottomSide = Math.floor(Math.random() * 8) + 12; // 12-20
-                    question.values.height = Math.floor(Math.random() * 6) + 6; // 6-12
-                    question.values.side1 = Math.floor(Math.random() * 5) + 7; // 7-12
-                    question.values.side2 = Math.floor(Math.random() * 5) + 7; // 7-12
-                } else {
-                    question.values.topSide = Math.floor(Math.random() * 10) + 10; // 10-20
-                    question.values.bottomSide = Math.floor(Math.random() * 12) + 20; // 20-32
-                    question.values.height = Math.floor(Math.random() * 8) + 10; // 10-18
-                    question.values.side1 = Math.floor(Math.random() * 6) + 10; // 10-16
-                    question.values.side2 = Math.floor(Math.random() * 6) + 10; // 10-16
-                }
+                const pTrap = isoTrapezium(diff);
+                question.values.topSide = pTrap.top;
+                question.values.bottomSide = pTrap.bottom;
+                question.values.height = pTrap.height;
+                question.values.side1 = pTrap.side;
+                question.values.side2 = pTrap.side;
                 
                 question.answers.perimeter = question.values.topSide + question.values.bottomSide + question.values.side1 + question.values.side2;
                 question.answers.area = 0.5 * (question.values.topSide + question.values.bottomSide) * question.values.height;
@@ -2854,6 +2862,15 @@
 
     function checkPractice() {
         const question = practiceData.currentQuestion;
+        const feedbackEl = document.getElementById('practiceFeedback');
+        // Score each question once, so repeated Check clicks do not inflate the total.
+        if (question.checked) {
+            feedbackEl.className = 'feedback hint';
+            feedbackEl.innerHTML = '<span class="feedback-icon">💡</span> This question is already checked. Choose a difficulty to get a new question.';
+            feedbackEl.style.display = 'flex';
+            return;
+        }
+        question.checked = true;
         const feedback = document.getElementById('practiceFeedback');
         
         let correct = true;
@@ -2864,14 +2881,14 @@
             const circumferenceInput = parseFloat(document.getElementById('practiceCircumference').value);
             const areaInput = parseFloat(document.getElementById('practiceArea').value);
             
-            perimeterCorrect = Math.abs(circumferenceInput - question.answers.circumference) < 1;
-            areaCorrect = Math.abs(areaInput - question.answers.area) < 1;
+            perimeterCorrect = isClose(circumferenceInput, question.answers.circumference);
+            areaCorrect = isClose(areaInput, question.answers.area);
         } else {
             const perimeterInput = parseFloat(document.getElementById('practicePerimeter').value);
             const areaInput = parseFloat(document.getElementById('practiceArea').value);
             
-            perimeterCorrect = Math.abs(perimeterInput - question.answers.perimeter) < 1;
-            areaCorrect = Math.abs(areaInput - question.answers.area) < 1;
+            perimeterCorrect = isClose(perimeterInput, question.answers.perimeter);
+            areaCorrect = isClose(areaInput, question.answers.area);
         }
         
         correct = perimeterCorrect && areaCorrect;
