@@ -46,16 +46,16 @@
                     <div class="space-y-6">
                         <h2 class="text-4xl font-extrabold text-slate-800">Why Lines Matter?</h2>
                         <p class="text-slate-600 leading-relaxed">
-                            Straight lines join two points (like Point A to B)[cite: 5, 6]. In your classroom, lines create the <strong>blackboard</strong>, <strong>furniture</strong>, and <strong>ceiling</strong>[cite: 4].
+                            Straight lines join two points (like Point A to B). In your classroom, lines create the <strong>blackboard</strong>, <strong>furniture</strong>, and <strong>ceiling</strong>.
                         </p>
                         <div class="bg-blue-50 p-6 rounded-3xl border border-blue-100">
                             <h3 class="font-bold text-blue-900 mb-2">The "Vertex" Rule</h3>
-                            <p class="text-sm text-blue-800">An angle is formed when two arms meet at a point called the <strong>Vertex</strong>[cite: 10, 11]. The size is the "opening" between them[cite: 20].</p>
+                            <p class="text-sm text-blue-800">An angle is formed when two arms meet at a point called the <strong>Vertex</strong>. The size is the "opening" between them.</p>
                         </div>
                     </div>
                     <div class="canvas-bg p-4 flex flex-col items-center">
                         <canvas id="introCanvas" width="350" height="250"></canvas>
-                        <p class="text-xs text-slate-400 mt-2">Diagram: Arm 1 + Arm 2 = Angle at Vertex [cite: 15, 16]</p>
+                        <p class="text-xs text-slate-400 mt-2">Diagram: Arm 1 + Arm 2 = Angle at Vertex</p>
                     </div>
                 </div>
             </section>
@@ -93,7 +93,7 @@
                         </div>
                         <div class="logic-card bg-orange-50 p-6 border border-orange-200">
                             <h4 class="font-bold text-orange-900">3. Interior (C-Shape)</h4>
-                            <p class="text-sm">Angles on the inside add up to <strong>180°</strong>[cite: 27, 108].</p>
+                            <p class="text-sm">Angles on the inside add up to <strong>180°</strong>.</p>
                         </div>
                     </div>
                     <div class="canvas-bg p-4">
@@ -147,7 +147,7 @@
             const c = document.getElementById('introCanvas').getContext('2d');
             c.clearRect(0,0,350,250);
             c.strokeStyle = '#1e1b4b'; c.lineWidth = 4; c.lineCap = 'round';
-            // Vertex and Arms [cite: 14, 15]
+            // Vertex and Arms
             c.beginPath(); c.moveTo(50, 200); c.lineTo(250, 200); c.stroke();
             c.beginPath(); c.moveTo(50, 200); c.lineTo(200, 50); c.stroke();
             c.fillStyle = '#f43f5e'; c.beginPath(); c.arc(50, 200, 8, 0, Math.PI*2); c.fill();
@@ -212,10 +212,10 @@
             c.clearRect(0,0,500,250);
             c.lineWidth = 6; c.lineCap = 'round';
 
-            if(qType === 0) { // Supplementary [cite: 44, 51]
+            if(qType === 0) { // Supplementary
                 let ang = Math.floor(Math.random() * 100) + 30;
                 currentAns = 180 - ang;
-                qT.innerText = `AOB is a straight line. If one angle is ${ang}°, find 'x'[cite: 54].`;
+                qT.innerText = `AOB is a straight line. If one angle is ${ang}°, find 'x'.`;
                 c.strokeStyle = '#1e293b';
                 c.beginPath(); c.moveTo(50, 200); c.lineTo(450, 200); c.stroke();
                 c.strokeStyle = '#ef4444';
@@ -224,10 +224,10 @@
                 c.lineTo(250 + 150 * Math.cos(-rad), 200 + 150 * Math.sin(-rad)); c.stroke();
                 c.fillStyle = '#1e293b'; c.fillText(`${ang}°`, 300, 180);
                 c.fillText(`x`, 180, 180);
-            } else if (qType === 1) { // Complementary [cite: 30, 41]
+            } else if (qType === 1) { // Complementary
                 let ang = Math.floor(Math.random() * 60) + 10;
                 currentAns = 90 - ang;
-                qT.innerText = `Line AB is perpendicular to BC. Find angle 'x'[cite: 41, 111].`;
+                qT.innerText = `Line AB is perpendicular to BC. Find angle 'x'.`;
                 c.strokeStyle = '#1e293b';
                 c.beginPath(); c.moveTo(100, 200); c.lineTo(350, 200); 
                 c.moveTo(100, 200); c.lineTo(100, 50); c.stroke();
@@ -237,10 +237,10 @@
                 c.lineTo(100 + 150 * Math.cos(-rad), 200 + 150 * Math.sin(-rad)); c.stroke();
                 c.fillStyle = '#1e293b'; c.fillText(`${ang}°`, 160, 190);
                 c.fillText(`x`, 110, 130);
-            } else { // Alternate [cite: 85, 96]
+            } else { // Alternate
                 let ang = Math.floor(Math.random() * 80) + 40;
                 currentAns = ang;
-                qT.innerText = `PQ is parallel to RS. Find value 'a'[cite: 85, 95].`;
+                qT.innerText = `PQ is parallel to RS. Find value 'a'.`;
                 c.strokeStyle = '#cbd5e1';
                 c.beginPath(); c.moveTo(100, 80); c.lineTo(400, 80); 
                 c.moveTo(100, 180); c.lineTo(400, 180); c.stroke();
