@@ -1,0 +1,3004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perimeter & Area - Interactive Learning</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #3b82f6;
+            --secondary-color: #10b981;
+            --danger-color: #ef4444;
+            --warning-color: #f59e0b;
+            --info-color: #06b6d4;
+            --purple-color: #8b5cf6;
+            --background-light: #f9fafb;
+            --background-card: #ffffff;
+            --text-dark: #1f2937;
+            --text-medium: #6b7280;
+            --border-color: #e5e7eb;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary-color), var(--purple-color));
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+        
+        .objectives {
+            background: var(--background-light);
+            padding: 20px;
+            margin: 20px 40px;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .objectives h3 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+        
+        .objectives ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .objectives li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .objectives li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .tabs {
+            display: flex;
+            background: var(--background-light);
+            padding: 10px 20px;
+            gap: 10px;
+            overflow-x: auto;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .tab {
+            padding: 12px 24px;
+            border: none;
+            background: white;
+            border-radius: 8px 8px 0 0;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--text-medium);
+            transition: all 0.3s;
+            white-space: nowrap;
+            min-height: 44px;
+        }
+        
+        .tab:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .tab.active {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 -4px 6px rgba(59, 130, 246, 0.3);
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 40px;
+            animation: fadeIn 0.5s;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--primary-color);
+        }
+        
+        h3 {
+            color: var(--text-dark);
+            font-size: 1.5rem;
+            margin: 25px 0 15px 0;
+        }
+        
+        .story-section {
+            background: var(--background-light);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        
+        .story-highlight {
+            background: #fef3c7;
+            border-left: 5px solid var(--warning-color);
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+        
+        .story-highlight strong {
+            color: var(--warning-color);
+            font-size: 1.1em;
+        }
+        
+        .math-connection {
+            background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border: 2px solid var(--primary-color);
+        }
+        
+        .math-connection h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .math-formula {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.3rem;
+            font-family: 'Times New Roman', serif;
+            color: var(--primary-color);
+            margin: 15px 0;
+        }
+        
+        .benefits {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .benefits li {
+            padding: 8px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .benefits li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+        
+        .canvas-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            text-align: center;
+            border: 2px solid var(--border-color);
+        }
+        
+        canvas {
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .controls {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .control-group label {
+            min-width: 100px;
+            font-weight: 500;
+        }
+        
+        .control-group input[type="range"] {
+            flex: 1;
+            height: 8px;
+            border-radius: 5px;
+            background: var(--background-light);
+            outline: none;
+        }
+        
+        .control-group input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            cursor: pointer;
+        }
+        
+        .control-group span {
+            min-width: 60px;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .formula-box {
+            background: var(--background-light);
+            padding: 30px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        
+        .formula-box h3 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+        
+        .formula {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .formula strong {
+            color: var(--primary-color);
+            display: block;
+            margin-bottom: 10px;
+        }
+        
+        .formula-text {
+            font-size: 1.5rem;
+            font-family: 'Times New Roman', serif;
+            color: var(--text-dark);
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .variables-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .variable-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid var(--border-color);
+        }
+        
+        .variable-symbol {
+            font-size: 2rem;
+            font-family: 'Times New Roman', serif;
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .variable-name {
+            margin-top: 5px;
+            font-size: 0.9rem;
+            color: var(--text-medium);
+        }
+        
+        .shape-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .shape-btn {
+            padding: 15px;
+            background: white;
+            border: 3px solid var(--border-color);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+        
+        .shape-btn:hover {
+            border-color: var(--primary-color);
+            background: var(--background-light);
+            transform: scale(1.05);
+        }
+        
+        .shape-btn.active {
+            border-color: var(--primary-color);
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .problem-display {
+            background: linear-gradient(135deg, #dbeafe, #e0e7ff);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .problem-display strong {
+            color: var(--primary-color);
+        }
+        
+        .step-container {
+            background: var(--background-light);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 20px 0;
+            opacity: 0.5;
+            pointer-events: none;
+            transition: all 0.3s;
+        }
+        
+        .step-container.active {
+            opacity: 1;
+            pointer-events: auto;
+            border: 2px solid var(--primary-color);
+        }
+        
+        .step-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .step-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .step-content p {
+            margin: 12px 0;
+        }
+        
+        .input-group {
+            margin: 20px 0;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+        
+        .input-group input[type="number"] {
+            width: 100%;
+            max-width: 300px;
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+        }
+        
+        .input-group input[type="number"]:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .input-group input.correct {
+            border-color: var(--secondary-color);
+            background: #dcfce7;
+        }
+        
+        .input-group input.incorrect {
+            border-color: var(--danger-color);
+            background: #fee2e2;
+            animation: shake 0.5s;
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-height: 44px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #2563eb;
+        }
+        
+        .btn-secondary {
+            background: var(--secondary-color);
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background: #059669;
+        }
+        
+        .btn-warning {
+            background: var(--warning-color);
+            color: white;
+        }
+        
+        .btn-warning:hover {
+            background: #d97706;
+        }
+        
+        .btn-danger {
+            background: var(--danger-color);
+            color: white;
+        }
+        
+        .btn-outline {
+            background: white;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+        
+        .btn-outline:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .feedback {
+            display: none;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            align-items: center;
+            gap: 10px;
+            animation: slideIn 0.3s;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .feedback.success {
+            background: #dcfce7;
+            border: 2px solid var(--secondary-color);
+            color: #065f46;
+        }
+        
+        .feedback.error {
+            background: #fee2e2;
+            border: 2px solid var(--danger-color);
+            color: #991b1b;
+        }
+        
+        .feedback.hint {
+            background: #fef3c7;
+            border: 2px solid var(--warning-color);
+            color: #92400e;
+        }
+        
+        .feedback-icon {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .progress-bar {
+            background: var(--background-light);
+            height: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--purple-color));
+            transition: width 0.5s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .example-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .example-card {
+            background: var(--background-light);
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+        }
+        
+        .example-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .worked-step {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .worked-step strong {
+            color: var(--primary-color);
+        }
+        
+        .worked-step .given-val {
+            color: #1e40af;
+            font-weight: bold;
+            background: #dbeafe;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        .worked-step .result-val {
+            color: #15803d;
+            font-weight: bold;
+            background: #dcfce7;
+            padding: 2px 6px;
+            border-radius: 4px;
+        }
+        
+        .worked-step .operator-val {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+        
+        .practice-controls {
+            background: var(--background-light);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+        
+        .difficulty-selector {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            flex-wrap: wrap;
+        }
+        
+        .difficulty-btn {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid var(--border-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .difficulty-btn:hover {
+            border-color: var(--primary-color);
+        }
+        
+        .difficulty-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+        
+        .stats {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .stat-label {
+            color: var(--text-medium);
+            margin-top: 5px;
+        }
+        
+        .substitution-box {
+            background: white;
+            border: 3px solid var(--primary-color);
+            border-radius: 12px;
+            padding: 25px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.2rem;
+            line-height: 2.5;
+        }
+        
+        .substitution-box .formula-line {
+            margin: 15px 0;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .substitution-box .given-value {
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            border: 2px solid #3b82f6;
+        }
+        
+        .substitution-box .input-box {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 5px 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            border: 2px dashed var(--warning-color);
+            min-width: 80px;
+            text-align: center;
+        }
+        
+        .substitution-box .operator {
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+        
+        .substitution-box .step-label {
+            color: var(--secondary-color);
+            font-weight: bold;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        
+        .tips-grid {
+            display: grid;
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .tip-card {
+            background: var(--background-light);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid var(--warning-color);
+        }
+        
+        .tip-card h4 {
+            color: var(--warning-color);
+            margin-bottom: 10px;
+        }
+        
+        .mistake-card {
+            background: #fee2e2;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid var(--danger-color);
+            margin: 15px 0;
+        }
+        
+        .mistake-card h4 {
+            color: var(--danger-color);
+            margin-bottom: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .tab-content {
+                padding: 20px;
+            }
+            
+            .tabs {
+                padding: 10px;
+            }
+            
+            .tab {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .control-group {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- HEADER -->
+        <div class="header">
+            <h1>📐 Perimeter & Area</h1>
+            <p>Belajar kira lilitan dan luas dengan cara yang mudah dan menyeronokkan!</p>
+        </div>
+        
+        <!-- OBJECTIVES -->
+        <div class="objectives">
+            <h3>📚 Objektif Pembelajaran</h3>
+            <ul>
+                <li>Memahami konsep perimeter dan area untuk pelbagai bentuk</li>
+                <li>Menggunakan formula yang betul untuk mengira perimeter dan area</li>
+                <li>Menyelesaikan masalah yang melibatkan perimeter dan area</li>
+                <li>Mengaplikasikan konsep dalam situasi kehidupan sebenar</li>
+            </ul>
+        </div>
+        
+        <!-- TABS -->
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('intro')">🏠 Pengenalan</button>
+            <button class="tab" onclick="showTab('concept')">📐 Konsep Utama</button>
+            <button class="tab" onclick="showTab('solver')">✏️ Step-by-Step</button>
+            <button class="tab" onclick="showTab('practice')">🎮 Practice</button>
+            <button class="tab" onclick="showTab('tips')">💡 Tips</button>
+        </div>
+        
+        <!-- TAB 1: INTRODUCTION -->
+        <div class="tab-content active" id="intro">
+            <h2>🏠 Pengenalan</h2>
+            
+            <!-- Story 1: Garden Fence -->
+            <div class="story-section">
+                <h3>📖 Cerita 1: Pagar Taman Siti</h3>
+                <p>Siti nak buat pagar untuk taman bunga di belakang rumah dia. Taman tu berbentuk segi empat sama dengan panjang sisi 8 meter.</p>
+                
+                <div class="story-highlight">
+                    <strong>🤔 Masalah Siti:</strong><br>
+                    Siti nak tahu berapa meter wayar yang dia perlukan untuk buat pagar kelilingi seluruh taman. Dia juga nak tahu berapa luas kawasan yang boleh dia tanam bunga!
+                </div>
+                
+                <p><strong>💡 Penyelesaian: Guna Perimeter & Area!</strong></p>
+                <p>Untuk tahu berapa meter wayar yang diperlukan, Siti kena kira <strong>perimeter</strong> (lilitan) taman. Untuk tahu berapa luas kawasan untuk tanam bunga, Siti kena kira <strong>area</strong> (luas) taman.</p>
+                
+                <ul class="benefits">
+                    <li>Perimeter beritahu panjang kelilingi bentuk</li>
+                    <li>Area beritahu luas ruang dalam bentuk</li>
+                    <li>Boleh merancang bahan yang diperlukan dengan tepat</li>
+                    <li>Jimat kos - tak perlu beli lebih atau kurang!</li>
+                </ul>
+                
+                <div class="canvas-container">
+                    <h4>🎨 Interactive Demo: Taman Siti</h4>
+                    <canvas id="story1Canvas" width="500" height="400"></canvas>
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>Saiz sisi:</label>
+                            <input type="range" id="story1Slider" min="4" max="12" value="8" oninput="updateStory1()">
+                            <span id="story1Value">8m</span>
+                        </div>
+                        <div style="text-align: center; margin-top: 15px;">
+                            <p><strong>Perimeter:</strong> <span id="story1Perimeter" style="color: var(--primary-color); font-size: 1.2rem;">32m</span></p>
+                            <p><strong>Area:</strong> <span id="story1Area" style="color: var(--secondary-color); font-size: 1.2rem;">64m²</span></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="math-connection">
+                    <h4>🔗 Macam Mana Matematik Membantu?</h4>
+                    <p>Untuk taman segi empat sama Siti:</p>
+                    <div class="math-formula">
+                        Perimeter = 4 × sisi<br>
+                        Area = sisi × sisi
+                    </div>
+                    <p>✨ Senang kan? Tak perlu ukur satu-satu!</p>
+                </div>
+            </div>
+            
+            <!-- Story 2: Swimming Pool -->
+            <div class="story-section">
+                <h3>📖 Cerita 2: Kolam Renang Ahmad</h3>
+                <p>Ahmad nak bina kolam renang di rumah dia. Kolam tu berbentuk segi empat tepat dengan panjang 10 meter dan lebar 6 meter.</p>
+                
+                <div class="story-highlight">
+                    <strong>🤔 Masalah Ahmad:</strong><br>
+                    Ahmad nak pasang tiles cantik sekeliling tepi kolam. Dia perlu tahu berapa meter tiles yang diperlukan. Dia juga nak tahu berapa luas permukaan air dalam kolam untuk beli bahan kimia yang cukup!
+                </div>
+                
+                <p><strong>💡 Penyelesaian: Guna Perimeter & Area!</strong></p>
+                <p>Untuk tepi kolam, Ahmad kena kira <strong>perimeter</strong>. Untuk permukaan air, Ahmad kena kira <strong>area</strong>.</p>
+                
+                <ul class="benefits">
+                    <li>Tahu berapa bahan yang perlu dibeli</li>
+                    <li>Boleh kira kos dengan tepat</li>
+                    <li>Tak buang masa dan wang</li>
+                    <li>Kolam jadi cantik dan sesuai!</li>
+                </ul>
+                
+                <div class="canvas-container">
+                    <h4>🎨 Interactive Demo: Kolam Ahmad</h4>
+                    <canvas id="story2Canvas" width="500" height="400"></canvas>
+                    <div class="controls">
+                        <div class="control-group">
+                            <label>Panjang:</label>
+                            <input type="range" id="story2Length" min="6" max="14" value="10" oninput="updateStory2()">
+                            <span id="story2LengthValue">10m</span>
+                        </div>
+                        <div class="control-group">
+                            <label>Lebar:</label>
+                            <input type="range" id="story2Width" min="4" max="10" value="6" oninput="updateStory2()">
+                            <span id="story2WidthValue">6m</span>
+                        </div>
+                        <div style="text-align: center; margin-top: 15px;">
+                            <p><strong>Perimeter:</strong> <span id="story2Perimeter" style="color: var(--primary-color); font-size: 1.2rem;">32m</span></p>
+                            <p><strong>Area:</strong> <span id="story2Area" style="color: var(--secondary-color); font-size: 1.2rem;">60m²</span></p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="math-connection">
+                    <h4>🔗 Macam Mana Matematik Membantu?</h4>
+                    <p>Untuk kolam segi empat tepat Ahmad:</p>
+                    <div class="math-formula">
+                        Perimeter = 2(panjang + lebar)<br>
+                        Area = panjang × lebar
+                    </div>
+                    <p>✨ Mudah dan cepat!</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TAB 2: CONCEPT -->
+        <div class="tab-content" id="concept">
+            <h2>📐 Konsep Utama</h2>
+            
+            <div class="formula-box">
+                <h3>Formula untuk Pelbagai Bentuk</h3>
+                <p>Pilih bentuk untuk lihat formula:</p>
+                
+                <div class="shape-selector">
+                    <button class="shape-btn active" onclick="showFormula('square')">🟦 Square</button>
+                    <button class="shape-btn" onclick="showFormula('rectangle')">🟪 Rectangle</button>
+                    <button class="shape-btn" onclick="showFormula('triangle')">🔺 Triangle</button>
+                    <button class="shape-btn" onclick="showFormula('trapezium')">🔷 Trapezium</button>
+                    <button class="shape-btn" onclick="showFormula('circle')">🔵 Circle</button>
+                </div>
+                
+                <div id="formulaDisplay">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+            
+            <h3>📝 Worked Examples</h3>
+            
+            <div class="example-grid">
+                <div class="example-card">
+                    <h4>Example 1: Square</h4>
+                    <canvas id="exampleSquare" width="250" height="250"></canvas>
+                    <div class="worked-step">
+                        <strong>Given:</strong> Side = <span class="given-val">5m</span>
+                    </div>
+                    <div class="worked-step">
+                        <strong>Perimeter:</strong><br>
+                        P = s + s + s + s<br>
+                        P = <span class="given-val">5</span> <span class="operator-val">+</span> <span class="given-val">5</span> <span class="operator-val">+</span> <span class="given-val">5</span> <span class="operator-val">+</span> <span class="given-val">5</span> = <span class="result-val">20m</span>
+                    </div>
+                    <div class="worked-step">
+                        <strong>Area:</strong><br>
+                        A = s² = <span class="given-val">5</span><span class="operator-val">²</span> = <span class="given-val">5</span> <span class="operator-val">×</span> <span class="given-val">5</span> = <span class="result-val">25m²</span>
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <h4>Example 2: Rectangle</h4>
+                    <canvas id="exampleRectangle" width="250" height="250"></canvas>
+                    <div class="worked-step">
+                        <strong>Given:</strong> Length = <span class="given-val">8m</span>, Width = <span class="given-val">5m</span>
+                    </div>
+                    <div class="worked-step">
+                        <strong>Perimeter:</strong><br>
+                        P = l + w + l + w<br>
+                        P = <span class="given-val">8</span> <span class="operator-val">+</span> <span class="given-val">5</span> <span class="operator-val">+</span> <span class="given-val">8</span> <span class="operator-val">+</span> <span class="given-val">5</span> = <span class="result-val">26m</span>
+                    </div>
+                    <div class="worked-step">
+                        <strong>Area:</strong><br>
+                        A = l × w = <span class="given-val">8</span> <span class="operator-val">×</span> <span class="given-val">5</span> = <span class="result-val">40m²</span>
+                    </div>
+                </div>
+                
+                <div class="example-card">
+                    <h4>Example 3: Circle</h4>
+                    <canvas id="exampleCircle" width="250" height="250"></canvas>
+                    <div class="worked-step">
+                        <strong>Given:</strong> Radius = <span class="given-val">7m</span> (π = <span class="given-val">22/7</span>)
+                    </div>
+                    <div class="worked-step">
+                        <strong>Circumference:</strong><br>
+                        C = 2πr = <span class="given-val">2</span> <span class="operator-val">×</span> <span class="given-val">(22/7)</span> <span class="operator-val">×</span> <span class="given-val">7</span> = <span class="result-val">44m</span>
+                    </div>
+                    <div class="worked-step">
+                        <strong>Area:</strong><br>
+                        A = πr² = <span class="given-val">(22/7)</span> <span class="operator-val">×</span> <span class="given-val">7</span><span class="operator-val">²</span> = <span class="given-val">(22/7)</span> <span class="operator-val">×</span> <span class="given-val">49</span> = <span class="result-val">154m²</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TAB 3: SOLVER -->
+        <div class="tab-content" id="solver">
+            <h2>✏️ Step-by-Step Solver</h2>
+            
+            <div class="formula-box">
+                <h3>Pilih Bentuk untuk Solve</h3>
+                <div class="shape-selector">
+                    <button class="shape-btn active" onclick="generateSolver('square')">🟦 Square</button>
+                    <button class="shape-btn" onclick="generateSolver('rectangle')">🟪 Rectangle</button>
+                    <button class="shape-btn" onclick="generateSolver('triangle')">🔺 Triangle</button>
+                    <button class="shape-btn" onclick="generateSolver('trapezium')">🔷 Trapezium</button>
+                    <button class="shape-btn" onclick="generateSolver('circle')">🔵 Circle</button>
+                </div>
+            </div>
+            
+            <div class="canvas-container">
+                <h4>📊 Diagram Bentuk</h4>
+                <canvas id="solverCanvas" width="400" height="400"></canvas>
+            </div>
+            
+            <div class="problem-display" id="problemDisplay">
+                <!-- Will be populated by JavaScript -->
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%;">0%</div>
+            </div>
+            
+            <div id="solverSteps">
+                <!-- Steps will be generated by JavaScript -->
+            </div>
+            
+            <div class="button-group">
+                <button class="btn btn-secondary" onclick="generateSolver(currentProblem.shape)">🔄 Generate New Problem</button>
+            </div>
+        </div>
+        
+        <!-- TAB 4: PRACTICE -->
+        <div class="tab-content" id="practice">
+            <h2>🎮 Practice Arena</h2>
+            
+            <div class="practice-controls">
+                <h3>Pilih Difficulty Level</h3>
+                <div class="difficulty-selector">
+                    <button class="difficulty-btn active" onclick="setDifficulty('easy')">⭐ Asas</button>
+                    <button class="difficulty-btn" onclick="setDifficulty('medium')">⭐⭐ Sederhana</button>
+                    <button class="difficulty-btn" onclick="setDifficulty('hard')">⭐⭐⭐ Mencabar</button>
+                </div>
+                
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="practiceScore">0 / 0</div>
+                        <div class="stat-label">Score</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="practiceAccuracy">0%</div>
+                        <div class="stat-label">Accuracy</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="canvas-container">
+                <canvas id="practiceCanvas" width="400" height="400"></canvas>
+            </div>
+            
+            <div class="problem-display" id="practiceQuestion">
+                <!-- Will be populated by JavaScript -->
+            </div>
+            
+            <div id="practiceInputs" style="background: var(--background-light); padding: 20px; border-radius: 12px; margin: 20px 0;">
+                <!-- Will be populated by JavaScript -->
+            </div>
+            
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="checkPractice()">✓ Check Answer</button>
+                <button class="btn btn-warning" onclick="showPracticeSolution()">💡 Show Solution</button>
+                <button class="btn btn-secondary" onclick="generatePractice()">🎲 New Problem</button>
+            </div>
+            
+            <div class="feedback" id="practiceFeedback"></div>
+            
+            <div id="practiceSolution" style="display: none; background: var(--background-light); padding: 20px; border-radius: 12px; margin-top: 20px;">
+                <!-- Solution will be shown here -->
+            </div>
+        </div>
+        
+        <!-- TAB 5: TIPS -->
+        <div class="tab-content" id="tips">
+            <h2>💡 Tips & Tricks</h2>
+            
+            <h3>⚠️ Common Mistakes</h3>
+            
+            <div class="mistake-card">
+                <h4>❌ Mistake 1: Confuse Perimeter dengan Area</h4>
+                <p><strong>Wrong:</strong> Guna formula area untuk kira perimeter</p>
+                <p><strong>Why Wrong:</strong> Perimeter = ukur tepi, Area = ukur dalam</p>
+                <p><strong>Correct Way:</strong> Perimeter guna tambah/darab sisi. Area guna darab dimensi.</p>
+                <p><strong>Memory Trick:</strong> <em>Perimeter = Pagar (kelilingi), Area = Alas (dalam)</em></p>
+            </div>
+            
+            <div class="mistake-card">
+                <h4>❌ Mistake 2: Lupa Square untuk Area</h4>
+                <p><strong>Wrong:</strong> Area square = 4s (patut s²)</p>
+                <p><strong>Why Wrong:</strong> 4s adalah perimeter, bukan area</p>
+                <p><strong>Correct Way:</strong> Area = s × s = s²</p>
+                <p><strong>Memory Trick:</strong> <em>Area selalu ada "kali" atau "kuasa 2"</em></p>
+            </div>
+            
+            <div class="mistake-card">
+                <h4>❌ Mistake 3: Salah Guna π untuk Circle</h4>
+                <p><strong>Wrong:</strong> Guna π = 3.14 bila soalan kata guna 22/7</p>
+                <p><strong>Why Wrong:</strong> Jawapan akan berbeza sedikit</p>
+                <p><strong>Correct Way:</strong> Ikut apa yang soalan minta - 22/7 atau 3.14</p>
+                <p><strong>Memory Trick:</strong> <em>Baca soalan baik-baik dulu!</em></p>
+            </div>
+            
+            <h3>💡 Helpful Tips</h3>
+            
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <h4>Tip 1: Remember Formula dengan Pattern</h4>
+                    <p><strong>Perimeter:</strong> Selalu pasal "tambah" atau "kali dengan nombor"</p>
+                    <p><strong>Area:</strong> Selalu ada "kali" antara dua ukuran atau "kuasa 2"</p>
+                </div>
+                
+                <div class="tip-card">
+                    <h4>Tip 2: Lukis Diagram</h4>
+                    <p>Kalau tak dapat bayangkan, lukis dulu bentuk dia. Label semua sisi dengan ukuran. Ini membantu nampak apa yang perlu dikira.</p>
+                </div>
+                
+                <div class="tip-card">
+                    <h4>Tip 3: Check Unit</h4>
+                    <p><strong>Perimeter:</strong> Jawapan dalam meter (m), cm, km - SATU unit</p>
+                    <p><strong>Area:</strong> Jawapan dalam m², cm², km² - unit KUASA DUA</p>
+                </div>
+                
+                <div class="tip-card">
+                    <h4>Tip 4: Practice Different Shapes</h4>
+                    <p>Setiap bentuk ada formula sendiri. Practice semua bentuk supaya tak confuse bila exam. Mula dengan yang mudah (square) then ke yang complex (trapezium).</p>
+                </div>
+            </div>
+            
+            <h3>📊 Formula Reference Table</h3>
+            
+            <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
+                <tr style="background: var(--primary-color); color: white;">
+                    <th style="padding: 12px; border: 1px solid #ddd;">Shape</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Perimeter Formula</th>
+                    <th style="padding: 12px; border: 1px solid #ddd;">Area Formula</th>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ddd;"><strong>Square</strong></td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">P = s + s + s + s</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">A = s²</td>
+                </tr>
+                <tr style="background: var(--background-light);">
+                    <td style="padding: 12px; border: 1px solid #ddd;"><strong>Rectangle</strong></td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">P = l + w + l + w</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">A = l × w</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ddd;"><strong>Triangle</strong></td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">P = a + b + c</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">A = ½ × base × height</td>
+                </tr>
+                <tr style="background: var(--background-light);">
+                    <td style="padding: 12px; border: 1px solid #ddd;"><strong>Trapezium</strong></td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">P = a + b + c + d</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">A = ½(a + b) × h</td>
+                </tr>
+                <tr>
+                    <td style="padding: 12px; border: 1px solid #ddd;"><strong>Circle</strong></td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">C = 2πr or πd</td>
+                    <td style="padding: 12px; border: 1px solid #ddd;">A = πr²</td>
+                </tr>
+            </table>
+            
+            <h3>🎯 Study Strategy</h3>
+            
+            <div class="formula-box">
+                <ol style="line-height: 2;">
+                    <li><strong>Fahamkan Konsep:</strong> Perimeter = tepi, Area = dalam</li>
+                    <li><strong>Hafal Formula:</strong> Mulakan dengan square & rectangle dulu</li>
+                    <li><strong>Practice Easy Problems:</strong> Guna nombor mudah (5, 10, 20)</li>
+                    <li><strong>Draw Diagrams:</strong> Selalu lukis bentuk dengan label</li>
+                    <li><strong>Check Units:</strong> Pastikan jawapan ada unit yang betul</li>
+                    <li><strong>Do Medium Problems:</strong> Cuba nombor yang lebih complex</li>
+                    <li><strong>Master All Shapes:</strong> Practice semua 5 bentuk utama</li>
+                    <li><strong>Test Yourself:</strong> Cuba solve tanpa tengok formula</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+<script>
+    // ============================================
+    // GLOBAL STATE & DATA
+    // ============================================
+    
+    let currentProblem = {
+        shape: 'square',
+        values: {},
+        correctAnswers: {},
+        steps: []
+    };
+    
+    let solverProgress = {
+        currentStep: 1,
+        completedSteps: [],
+        totalSteps: 2,
+        hintsUsed: {}
+    };
+    
+    let practiceData = {
+        difficulty: 'easy',
+        correct: 0,
+        total: 0,
+        currentQuestion: null
+    };
+    
+    // ============================================
+    // TAB NAVIGATION
+    // ============================================
+    
+    function showTab(tabName) {
+        // Hide all tabs
+        const tabs = document.querySelectorAll('.tab-content');
+        tabs.forEach(tab => tab.classList.remove('active'));
+        
+        // Remove active class from all tab buttons
+        const tabButtons = document.querySelectorAll('.tab');
+        tabButtons.forEach(btn => btn.classList.remove('active'));
+        
+        // Show selected tab
+        document.getElementById(tabName).classList.add('active');
+        
+        // Add active class to clicked button
+        event.target.classList.add('active');
+        
+        // Initialize tab-specific content
+        if (tabName === 'practice') {
+            generatePractice();
+        }
+    }
+    
+    // ============================================
+    // STORY 1: GARDEN FENCE (SQUARE)
+    // ============================================
+    
+    function updateStory1() {
+        const side = document.getElementById('story1Slider').value;
+        document.getElementById('story1Value').textContent = side + 'm';
+        
+        const perimeter = 4 * side;
+        const area = side * side;
+        
+        document.getElementById('story1Perimeter').textContent = perimeter + 'm';
+        document.getElementById('story1Area').textContent = area + 'm²';
+        
+        // Draw canvas
+        const canvas = document.getElementById('story1Canvas');
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        const scale = 20;
+        const offsetX = 100;
+        const offsetY = 100;
+        
+        // Draw garden (square)
+        ctx.fillStyle = '#dcfce7';
+        ctx.fillRect(offsetX, offsetY, side * scale, side * scale);
+        
+        // Draw fence
+        ctx.strokeStyle = '#92400e';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(offsetX, offsetY, side * scale, side * scale);
+        
+        // Draw flowers
+        for (let i = 0; i < 5; i++) {
+            for (let j = 0; j < 5; j++) {
+                const x = offsetX + (side * scale / 6) * (i + 1);
+                const y = offsetY + (side * scale / 6) * (j + 1);
+                
+                // Flower
+                ctx.fillStyle = '#ef4444';
+                ctx.beginPath();
+                ctx.arc(x, y, 4, 0, Math.PI * 2);
+                ctx.fill();
+                
+                // Stem
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(x, y);
+                ctx.lineTo(x, y + 8);
+                ctx.stroke();
+            }
+        }
+        
+        // Labels
+        ctx.fillStyle = '#1f2937';
+        ctx.font = 'bold 16px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText(side + 'm', offsetX + (side * scale / 2), offsetY - 10);
+        ctx.fillText(side + 'm', offsetX - 20, offsetY + (side * scale / 2));
+    }
+    
+    // ============================================
+    // STORY 2: SWIMMING POOL (RECTANGLE)
+    // ============================================
+    
+    function updateStory2() {
+        const length = document.getElementById('story2Length').value;
+        const width = document.getElementById('story2Width').value;
+        
+        document.getElementById('story2LengthValue').textContent = length + 'm';
+        document.getElementById('story2WidthValue').textContent = width + 'm';
+        
+        const perimeter = 2 * (parseInt(length) + parseInt(width));
+        const area = length * width;
+        
+        document.getElementById('story2Perimeter').textContent = perimeter + 'm';
+        document.getElementById('story2Area').textContent = area + 'm²';
+        
+        // Draw canvas
+        const canvas = document.getElementById('story2Canvas');
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        const scale = 20;
+        const offsetX = 80;
+        const offsetY = 80;
+        
+        // Draw pool (rectangle) - water
+        ctx.fillStyle = '#7dd3fc';
+        ctx.fillRect(offsetX, offsetY, length * scale, width * scale);
+        
+        // Draw tiles border
+        ctx.strokeStyle = '#f97316';
+        ctx.lineWidth = 8;
+        ctx.strokeRect(offsetX, offsetY, length * scale, width * scale);
+        
+        // Draw water ripples
+        ctx.strokeStyle = '#0ea5e9';
+        ctx.lineWidth = 2;
+        for (let i = 0; i < 3; i++) {
+            ctx.beginPath();
+            ctx.ellipse(offsetX + length * scale / 2, offsetY + width * scale / 2 + i * 20, 
+                        30 + i * 15, 20 + i * 10, 0, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+        
+        // Labels
+        ctx.fillStyle = '#1f2937';
+        ctx.font = 'bold 16px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText(length + 'm', offsetX + (length * scale / 2), offsetY - 10);
+        ctx.fillText(width + 'm', offsetX - 25, offsetY + (width * scale / 2));
+    }
+    
+    // ============================================
+    // FORMULA DISPLAY
+    // ============================================
+    
+    function showFormula(shape) {
+        // Update button states safely
+        const buttons = document.querySelectorAll('#concept .shape-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+        
+        // Find and activate the clicked button
+        if (event && event.target) {
+            event.target.classList.add('active');
+        } else {
+            // On initial load, find button for this shape
+            buttons.forEach(btn => {
+                if (btn.textContent.toLowerCase().includes(shape)) {
+                    btn.classList.add('active');
+                }
+            });
+        }
+        
+        const display = document.getElementById('formulaDisplay');
+        let html = '';
+        
+        switch(shape) {
+            case 'square':
+                html = `
+                    <div class="formula">
+                        <strong>Square (Segi Empat Sama)</strong>
+                        <div class="formula-text">P = s + s + s + s</div>
+                        <div class="formula-text">A = s²</div>
+                    </div>
+                    <div class="variables-grid">
+                        <div class="variable-card">
+                            <div class="variable-symbol">P</div>
+                            <div class="variable-name">Perimeter</div>
+                        </div>
+                        <div class="variable-card">
+                            <div class="variable-symbol">A</div>
+                            <div class="variable-name">Area</div>
+                        </div>
+                        <div class="variable-card">
+                            <div class="variable-symbol">s</div>
+                            <div class="variable-name">Side (sisi)</div>
+                        </div>
+                    </div>
+                `;
+                break;
+            case 'rectangle':
+                html = `
+                    <div class="formula">
+                        <strong>Rectangle (Segi Empat Tepat)</strong>
+                        <div class="formula-text">P = l + w + l + w</div>
+                        <div class="formula-text">A = l × w</div>
+                    </div>
+                    <div class="variables-grid">
+                        <div class="variable-card">
+                            <div class="variable-symbol">P</div>
+                            <div class="variable-name">Perimeter</div>
+                        </div>
+                        <div class="variable-card">
+                            <div class="variable-symbol">A</div>
+                            <div class="variable-name">Area</div>
+                        </div>
+                        <div class="variable-card">
+                            <div class="variable-symbol">l</div>
+                            <div class="variable-name">Length (panjang)</div>
+                        </div>
+                        <div class="variable-card">
+                            <div class="variable-symbol">w</div>
+                            <div class="variable-name">Width (lebar)</div>
+                        </div>
+                    </div>
+                `;
+                break;
+            case 'triangle':
+                html = `
+                    <div class="formula">
+                        <strong>Triangle (Segi Tiga)</strong>
+                        <div class="formula-text">P = a + b + c</div>
+                        <div class="formula-text">A = ½ × base × height</div>
+                    </div>
+                    <div class="variables-grid">
+                        <div class="variable-card">
+                            <div class="variable-symbol">P</div>
+                            <div class="variable-name">Perimeter</div>
+                        </div>
+                        <div class="variable-card">
+                            <div class="variable-symbol">A</div>
+                            <div class="variable-name">Area</div>
+                        </div>
+                        <div class="variable-card">
+                            <div class="variable-symbol">a,b,c</div>
+                            <div class="variable-name">Sides (sisi-sisi)</div>
+                        </div>
+                        <div class="variable-card">
+                            <div class="variable-symbol">h</div>
+                            <div class="variable-name">Height (tinggi)</div>
+                        </div>
+                    </div>
+                `;
+                break;
+            case 'trapezium':
+                html = `
+                    <div class="formula">
+                        <strong>Trapezium</strong>
+                        <div class="formula-text">P = a + b + c + d</div>
+                        <div class="formula-text">A = ½(a + b) × h</div>
+                    </div>
+                    <div class="variables-grid">
+                        <div class="variable-card">
+                            <div class="variable-symbol">P</div>
+                            <div class="variable-name">Perimeter</div>
+                        </div>
+                        <div class="variable-card">
+                            <div class="variable-symbol">A</div>
+                            <div class="variable-name">Area</div>
+                        </div>
+                        <div class="variable-card">
+                            <div class="variable-symbol">a,b</div>
+                            <div class="variable-name">Parallel sides</div>
+                        </div>
+                        <div class="variable-card">
+                            <div class="variable-symbol">h</div>
+                            <div class="variable-name">Height (tinggi)</div>
+                        </div>
+                    </div>
+                `;
+                break;
+            case 'circle':
+                html = `
+                    <div class="formula">
+                        <strong>Circle (Bulatan)</strong>
+                        <div class="formula-text">C = 2πr atau πd</div>
+                        <div class="formula-text">A = πr²</div>
+                    </div>
+                    <div class="variables-grid">
+                        <div class="variable-card">
+                            <div class="variable-symbol">C</div>
+                            <div class="variable-name">Circumference</div>
+                        </div>
+                        <div class="variable-card">
+                            <div class="variable-symbol">A</div>
+                            <div class="variable-name">Area</div>
+                        </div>
+                        <div class="variable-card">
+                            <div class="variable-symbol">r</div>
+                            <div class="variable-name">Radius (jejari)</div>
+                        </div>
+                        <div class="variable-card">
+                            <div class="variable-symbol">d</div>
+                            <div class="variable-name">Diameter</div>
+                        </div>
+                    </div>
+                `;
+                break;
+        }
+        
+        display.innerHTML = html;
+    }
+    
+    // ============================================
+    // DRAW EXAMPLE CANVASES
+    // ============================================
+    
+    function drawExampleCanvases() {
+        // Example Square
+        const sqCanvas = document.getElementById('exampleSquare');
+        if (sqCanvas) {
+            const ctx = sqCanvas.getContext('2d');
+            ctx.fillStyle = '#dbeafe';
+            ctx.fillRect(50, 50, 150, 150);
+            ctx.strokeStyle = '#3b82f6';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(50, 50, 150, 150);
+            
+            ctx.fillStyle = '#1f2937';
+            ctx.font = 'bold 16px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('5m', 125, 40);
+            ctx.fillText('5m', 30, 125);
+        }
+        
+        // Example Rectangle
+        const rectCanvas = document.getElementById('exampleRectangle');
+        if (rectCanvas) {
+            const ctx = rectCanvas.getContext('2d');
+            ctx.fillStyle = '#e0e7ff';
+            ctx.fillRect(25, 75, 200, 100);
+            ctx.strokeStyle = '#8b5cf6';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(25, 75, 200, 100);
+            
+            ctx.fillStyle = '#1f2937';
+            ctx.font = 'bold 16px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('8m', 125, 65);
+            ctx.fillText('5m', 10, 125);
+        }
+        
+        // Example Circle
+        const circCanvas = document.getElementById('exampleCircle');
+        if (circCanvas) {
+            const ctx = circCanvas.getContext('2d');
+            ctx.fillStyle = '#dcfce7';
+            ctx.beginPath();
+            ctx.arc(125, 125, 70, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#10b981';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            
+            ctx.strokeStyle = '#ef4444';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(125, 125);
+            ctx.lineTo(195, 125);
+            ctx.stroke();
+            
+            ctx.fillStyle = '#1f2937';
+            ctx.font = 'bold 16px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('r = 7m', 160, 115);
+        }
+    }
+    
+    // ============================================
+    // SOLVER - GENERATE PROBLEM
+    // ============================================
+    
+    function generateSolver(shape) {
+        // Update button states safely
+        const buttons = document.querySelectorAll('#solver .shape-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+        
+        // Find and activate the clicked button
+        if (event && event.target) {
+            event.target.classList.add('active');
+        } else {
+            // On initial load, activate the first button
+            if (buttons.length > 0) {
+                buttons[0].classList.add('active');
+            }
+        }
+        
+        // Generate problem based on shape
+        switch(shape) {
+            case 'square':
+                currentProblem.values.side = Math.floor(Math.random() * 8) + 4; // 4-12
+                currentProblem.correctAnswers.perimeter = 4 * currentProblem.values.side;
+                currentProblem.correctAnswers.area = currentProblem.values.side * currentProblem.values.side;
+                document.getElementById('problemDisplay').innerHTML = `
+                    Satu square mempunyai side <strong>${currentProblem.values.side} meter</strong>.<br><br>
+                    Kira:
+                    <ol style="margin-left: 20px;">
+                        <li>Perimeter square</li>
+                        <li>Area square</li>
+                    </ol>
+                `;
+                break;
+                
+            case 'rectangle':
+                currentProblem.values.length = Math.floor(Math.random() * 8) + 6; // 6-14
+                currentProblem.values.width = Math.floor(Math.random() * 6) + 4; // 4-10
+                currentProblem.correctAnswers.perimeter = 2 * (currentProblem.values.length + currentProblem.values.width);
+                currentProblem.correctAnswers.area = currentProblem.values.length * currentProblem.values.width;
+                document.getElementById('problemDisplay').innerHTML = `
+                    Satu rectangle mempunyai length <strong>${currentProblem.values.length} meter</strong> dan width <strong>${currentProblem.values.width} meter</strong>.<br><br>
+                    Kira:
+                    <ol style="margin-left: 20px;">
+                        <li>Perimeter rectangle</li>
+                        <li>Area rectangle</li>
+                    </ol>
+                `;
+                break;
+                
+            case 'triangle':
+                currentProblem.values.base = Math.floor(Math.random() * 8) + 5; // 5-13
+                currentProblem.values.height = Math.floor(Math.random() * 6) + 4; // 4-10
+                currentProblem.values.side1 = Math.floor(Math.random() * 5) + 6; // 6-11
+                currentProblem.values.side2 = Math.floor(Math.random() * 5) + 6; // 6-11
+                currentProblem.correctAnswers.perimeter = currentProblem.values.base + currentProblem.values.side1 + currentProblem.values.side2;
+                currentProblem.correctAnswers.area = 0.5 * currentProblem.values.base * currentProblem.values.height;
+                document.getElementById('problemDisplay').innerHTML = `
+                    Satu triangle mempunyai base <strong>${currentProblem.values.base}m</strong>, height <strong>${currentProblem.values.height}m</strong>, dan dua sisi lain <strong>${currentProblem.values.side1}m</strong> dan <strong>${currentProblem.values.side2}m</strong>.<br><br>
+                    Kira:
+                    <ol style="margin-left: 20px;">
+                        <li>Perimeter triangle</li>
+                        <li>Area triangle</li>
+                    </ol>
+                `;
+                break;
+                
+            case 'trapezium':
+                currentProblem.values.topSide = Math.floor(Math.random() * 5) + 4; // 4-9
+                currentProblem.values.bottomSide = Math.floor(Math.random() * 6) + 8; // 8-14
+                currentProblem.values.height = Math.floor(Math.random() * 5) + 5; // 5-10
+                currentProblem.values.side1 = Math.floor(Math.random() * 4) + 6; // 6-10
+                currentProblem.values.side2 = Math.floor(Math.random() * 4) + 6; // 6-10
+                currentProblem.correctAnswers.perimeter = currentProblem.values.topSide + currentProblem.values.bottomSide + currentProblem.values.side1 + currentProblem.values.side2;
+                currentProblem.correctAnswers.area = 0.5 * (currentProblem.values.topSide + currentProblem.values.bottomSide) * currentProblem.values.height;
+                document.getElementById('problemDisplay').innerHTML = `
+                    Satu trapezium mempunyai parallel sides <strong>${currentProblem.values.topSide}m</strong> dan <strong>${currentProblem.values.bottomSide}m</strong>, height <strong>${currentProblem.values.height}m</strong>, dan sisi lain <strong>${currentProblem.values.side1}m</strong> dan <strong>${currentProblem.values.side2}m</strong>.<br><br>
+                    Kira:
+                    <ol style="margin-left: 20px;">
+                        <li>Perimeter trapezium</li>
+                        <li>Area trapezium</li>
+                    </ol>
+                `;
+                break;
+                
+            case 'circle':
+                currentProblem.values.radius = Math.floor(Math.random() * 6) + 5; // 5-11
+                currentProblem.correctAnswers.circumference = 2 * (22/7) * currentProblem.values.radius;
+                currentProblem.correctAnswers.area = (22/7) * currentProblem.values.radius * currentProblem.values.radius;
+                document.getElementById('problemDisplay').innerHTML = `
+                    Satu circle mempunyai radius <strong>${currentProblem.values.radius} meter</strong>.<br>
+                    (Guna π = 22/7)<br><br>
+                    Kira:
+                    <ol style="margin-left: 20px;">
+                        <li>Circumference circle</li>
+                        <li>Area circle</li>
+                    </ol>
+                `;
+                break;
+        }
+        
+        currentProblem.shape = shape;
+        generateSolverSteps(shape);
+        resetProgress();
+    }
+
+    function generateSolverSteps(shape) {
+        const stepsContainer = document.getElementById('solverSteps');
+        let stepsHTML = '';
+        
+        switch(shape) {
+            case 'square':
+                stepsHTML = `
+                    <div class="step-container active" id="step1">
+                        <div class="step-header">
+                            <div class="step-title">Step 1: Kira Perimeter</div>
+                            <div class="step-number">1</div>
+                        </div>
+                        <div class="step-content">
+                            <p><strong>Formula:</strong> P = s + s + s + s (tambah semua 4 sisi)</p>
+                            
+                            <div class="substitution-box">
+                                <span class="step-label">📝 Gantikan nilai yang diberi:</span>
+                                <div class="formula-line">
+                                    <span>P =</span>
+                                    <span class="given-value">${currentProblem.values.side}</span>
+                                    <span class="operator">+</span>
+                                    <span class="given-value">${currentProblem.values.side}</span>
+                                    <span class="operator">+</span>
+                                    <span class="given-value">${currentProblem.values.side}</span>
+                                    <span class="operator">+</span>
+                                    <span class="given-value">${currentProblem.values.side}</span>
+                                </div>
+                                <div class="formula-line">
+                                    <span>P =</span>
+                                    <span class="input-box">?</span>
+                                </div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Masukkan jawapan P (meter):</label>
+                                <input type="number" id="step1Input" placeholder="?" step="0.01">
+                            </div>
+                            
+                            <div class="button-group">
+                                <button class="btn btn-primary" onclick="checkStep1()">✓ Semak</button>
+                                <button class="btn btn-warning" onclick="showHint(1)">💡 Hint</button>
+                            </div>
+                            
+                            <div class="feedback" id="feedback1"></div>
+                        </div>
+                    </div>
+
+                    <div class="step-container" id="step2">
+                        <div class="step-header">
+                            <div class="step-title">Step 2: Kira Area</div>
+                            <div class="step-number">2</div>
+                        </div>
+                        <div class="step-content">
+                            <p><strong>Formula:</strong> A = s²</p>
+                            
+                            <div class="substitution-box">
+                                <span class="step-label">📝 Gantikan nilai yang diberi:</span>
+                                <div class="formula-line">
+                                    <span>A =</span>
+                                    <span class="given-value">${currentProblem.values.side}</span>
+                                    <span class="operator">²</span>
+                                </div>
+                                <div class="formula-line">
+                                    <span>A =</span>
+                                    <span class="given-value">${currentProblem.values.side}</span>
+                                    <span class="operator">×</span>
+                                    <span class="given-value">${currentProblem.values.side}</span>
+                                </div>
+                                <div class="formula-line">
+                                    <span>A =</span>
+                                    <span class="input-box">?</span>
+                                </div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Masukkan jawapan A (meter persegi):</label>
+                                <input type="number" id="step2Input" placeholder="?" step="0.01">
+                            </div>
+                            
+                            <div class="button-group">
+                                <button class="btn btn-primary" onclick="checkStep2()">✓ Semak</button>
+                                <button class="btn btn-warning" onclick="showHint(2)">💡 Hint</button>
+                            </div>
+                            
+                            <div class="feedback" id="feedback2"></div>
+                        </div>
+                    </div>
+                `;
+                solverProgress.totalSteps = 2;
+                break;
+                
+            case 'rectangle':
+                stepsHTML = `
+                    <div class="step-container active" id="step1">
+                        <div class="step-header">
+                            <div class="step-title">Step 1: Kira Perimeter</div>
+                            <div class="step-number">1</div>
+                        </div>
+                        <div class="step-content">
+                            <p><strong>Formula:</strong> P = l + w + l + w (tambah semua 4 sisi)</p>
+                            
+                            <div class="substitution-box">
+                                <span class="step-label">📝 Gantikan nilai yang diberi:</span>
+                                <div class="formula-line">
+                                    <span>P =</span>
+                                    <span class="given-value">${currentProblem.values.length}</span>
+                                    <span class="operator">+</span>
+                                    <span class="given-value">${currentProblem.values.width}</span>
+                                    <span class="operator">+</span>
+                                    <span class="given-value">${currentProblem.values.length}</span>
+                                    <span class="operator">+</span>
+                                    <span class="given-value">${currentProblem.values.width}</span>
+                                </div>
+                                <div class="formula-line">
+                                    <span>P =</span>
+                                    <span class="input-box">?</span>
+                                </div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Masukkan jawapan P (meter):</label>
+                                <input type="number" id="step1Input" placeholder="?" step="0.01">
+                            </div>
+                            
+                            <div class="button-group">
+                                <button class="btn btn-primary" onclick="checkStep1()">✓ Semak</button>
+                                <button class="btn btn-warning" onclick="showHint(1)">💡 Hint</button>
+                            </div>
+                            
+                            <div class="feedback" id="feedback1"></div>
+                        </div>
+                    </div>
+
+                    <div class="step-container" id="step2">
+                        <div class="step-header">
+                            <div class="step-title">Step 2: Kira Area</div>
+                            <div class="step-number">2</div>
+                        </div>
+                        <div class="step-content">
+                            <p><strong>Formula:</strong> A = l × w</p>
+                            
+                            <div class="substitution-box">
+                                <span class="step-label">📝 Gantikan nilai yang diberi:</span>
+                                <div class="formula-line">
+                                    <span>A =</span>
+                                    <span class="given-value">${currentProblem.values.length}</span>
+                                    <span class="operator">×</span>
+                                    <span class="given-value">${currentProblem.values.width}</span>
+                                </div>
+                                <div class="formula-line">
+                                    <span>A =</span>
+                                    <span class="input-box">?</span>
+                                </div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Masukkan jawapan A (meter persegi):</label>
+                                <input type="number" id="step2Input" placeholder="?" step="0.01">
+                            </div>
+                            
+                            <div class="button-group">
+                                <button class="btn btn-primary" onclick="checkStep2()">✓ Semak</button>
+                                <button class="btn btn-warning" onclick="showHint(2)">💡 Hint</button>
+                            </div>
+                            
+                            <div class="feedback" id="feedback2"></div>
+                        </div>
+                    </div>
+                `;
+                solverProgress.totalSteps = 2;
+                break;
+                
+            case 'triangle':
+                stepsHTML = `
+                    <div class="step-container active" id="step1">
+                        <div class="step-header">
+                            <div class="step-title">Step 1: Kira Perimeter</div>
+                            <div class="step-number">1</div>
+                        </div>
+                        <div class="step-content">
+                            <p><strong>Formula:</strong> P = a + b + c</p>
+                            
+                            <div class="substitution-box">
+                                <span class="step-label">📝 Gantikan nilai yang diberi:</span>
+                                <div class="formula-line">
+                                    <span>P =</span>
+                                    <span class="given-value">${currentProblem.values.base}</span>
+                                    <span class="operator">+</span>
+                                    <span class="given-value">${currentProblem.values.side1}</span>
+                                    <span class="operator">+</span>
+                                    <span class="given-value">${currentProblem.values.side2}</span>
+                                </div>
+                                <div class="formula-line">
+                                    <span>P =</span>
+                                    <span class="input-box">?</span>
+                                </div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Masukkan jawapan P (meter):</label>
+                                <input type="number" id="step1Input" placeholder="?" step="0.01">
+                            </div>
+                            
+                            <div class="button-group">
+                                <button class="btn btn-primary" onclick="checkStep1()">✓ Semak</button>
+                                <button class="btn btn-warning" onclick="showHint(1)">💡 Hint</button>
+                            </div>
+                            
+                            <div class="feedback" id="feedback1"></div>
+                        </div>
+                    </div>
+
+                    <div class="step-container" id="step2">
+                        <div class="step-header">
+                            <div class="step-title">Step 2: Kira Area</div>
+                            <div class="step-number">2</div>
+                        </div>
+                        <div class="step-content">
+                            <p><strong>Formula:</strong> A = ½ × base × height</p>
+                            
+                            <div class="substitution-box">
+                                <span class="step-label">📝 Gantikan nilai yang diberi:</span>
+                                <div class="formula-line">
+                                    <span>A =</span>
+                                    <span class="given-value">½</span>
+                                    <span class="operator">×</span>
+                                    <span class="given-value">${currentProblem.values.base}</span>
+                                    <span class="operator">×</span>
+                                    <span class="given-value">${currentProblem.values.height}</span>
+                                </div>
+                                <div class="formula-line">
+                                    <span>A =</span>
+                                    <span class="input-box">?</span>
+                                </div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Masukkan jawapan A (meter persegi):</label>
+                                <input type="number" id="step2Input" placeholder="?" step="0.01">
+                            </div>
+                            
+                            <div class="button-group">
+                                <button class="btn btn-primary" onclick="checkStep2()">✓ Semak</button>
+                                <button class="btn btn-warning" onclick="showHint(2)">💡 Hint</button>
+                            </div>
+                            
+                            <div class="feedback" id="feedback2"></div>
+                        </div>
+                    </div>
+                `;
+                solverProgress.totalSteps = 2;
+                break;
+                
+            case 'trapezium':
+                stepsHTML = `
+                    <div class="step-container active" id="step1">
+                        <div class="step-header">
+                            <div class="step-title">Step 1: Kira Perimeter</div>
+                            <div class="step-number">1</div>
+                        </div>
+                        <div class="step-content">
+                            <p><strong>Formula:</strong> P = a + b + c + d</p>
+                            
+                            <div class="substitution-box">
+                                <span class="step-label">📝 Gantikan nilai yang diberi:</span>
+                                <div class="formula-line">
+                                    <span>P =</span>
+                                    <span class="given-value">${currentProblem.values.topSide}</span>
+                                    <span class="operator">+</span>
+                                    <span class="given-value">${currentProblem.values.bottomSide}</span>
+                                    <span class="operator">+</span>
+                                    <span class="given-value">${currentProblem.values.side1}</span>
+                                    <span class="operator">+</span>
+                                    <span class="given-value">${currentProblem.values.side2}</span>
+                                </div>
+                                <div class="formula-line">
+                                    <span>P =</span>
+                                    <span class="input-box">?</span>
+                                </div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Masukkan jawapan P (meter):</label>
+                                <input type="number" id="step1Input" placeholder="?" step="0.01">
+                            </div>
+                            
+                            <div class="button-group">
+                                <button class="btn btn-primary" onclick="checkStep1()">✓ Semak</button>
+                                <button class="btn btn-warning" onclick="showHint(1)">💡 Hint</button>
+                            </div>
+                            
+                            <div class="feedback" id="feedback1"></div>
+                        </div>
+                    </div>
+
+                    <div class="step-container" id="step2">
+                        <div class="step-header">
+                            <div class="step-title">Step 2: Kira Area</div>
+                            <div class="step-number">2</div>
+                        </div>
+                        <div class="step-content">
+                            <p><strong>Formula:</strong> A = ½(a + b) × h</p>
+                            
+                            <div class="substitution-box">
+                                <span class="step-label">📝 Gantikan nilai yang diberi:</span>
+                                <div class="formula-line">
+                                    <span>A =</span>
+                                    <span class="given-value">½</span>
+                                    <span class="operator">×</span>
+                                    <span>(</span>
+                                    <span class="given-value">${currentProblem.values.topSide}</span>
+                                    <span class="operator">+</span>
+                                    <span class="given-value">${currentProblem.values.bottomSide}</span>
+                                    <span>)</span>
+                                    <span class="operator">×</span>
+                                    <span class="given-value">${currentProblem.values.height}</span>
+                                </div>
+                                <div class="formula-line">
+                                    <span>A =</span>
+                                    <span class="given-value">½</span>
+                                    <span class="operator">×</span>
+                                    <span class="given-value">${currentProblem.values.topSide + currentProblem.values.bottomSide}</span>
+                                    <span class="operator">×</span>
+                                    <span class="given-value">${currentProblem.values.height}</span>
+                                </div>
+                                <div class="formula-line">
+                                    <span>A =</span>
+                                    <span class="input-box">?</span>
+                                </div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Masukkan jawapan A (meter persegi):</label>
+                                <input type="number" id="step2Input" placeholder="?" step="0.01">
+                            </div>
+                            
+                            <div class="button-group">
+                                <button class="btn btn-primary" onclick="checkStep2()">✓ Semak</button>
+                                <button class="btn btn-warning" onclick="showHint(2)">💡 Hint</button>
+                            </div>
+                            
+                            <div class="feedback" id="feedback2"></div>
+                        </div>
+                    </div>
+                `;
+                solverProgress.totalSteps = 2;
+                break;
+                
+            case 'circle':
+                stepsHTML = `
+                    <div class="step-container active" id="step1">
+                        <div class="step-header">
+                            <div class="step-title">Step 1: Kira Circumference</div>
+                            <div class="step-number">1</div>
+                        </div>
+                        <div class="step-content">
+                            <p><strong>Formula:</strong> C = 2πr (guna π = 22/7)</p>
+                            
+                            <div class="substitution-box">
+                                <span class="step-label">📝 Gantikan nilai yang diberi:</span>
+                                <div class="formula-line">
+                                    <span>C =</span>
+                                    <span class="given-value">2</span>
+                                    <span class="operator">×</span>
+                                    <span class="given-value">22/7</span>
+                                    <span class="operator">×</span>
+                                    <span class="given-value">${currentProblem.values.radius}</span>
+                                </div>
+                                <div class="formula-line">
+                                    <span>C =</span>
+                                    <span class="input-box">?</span>
+                                </div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Masukkan jawapan C (meter):</label>
+                                <input type="number" id="step1Input" placeholder="?" step="0.01">
+                            </div>
+                            
+                            <div class="button-group">
+                                <button class="btn btn-primary" onclick="checkStep1()">✓ Semak</button>
+                                <button class="btn btn-warning" onclick="showHint(1)">💡 Hint</button>
+                            </div>
+                            
+                            <div class="feedback" id="feedback1"></div>
+                        </div>
+                    </div>
+
+                    <div class="step-container" id="step2">
+                        <div class="step-header">
+                            <div class="step-title">Step 2: Kira Area</div>
+                            <div class="step-number">2</div>
+                        </div>
+                        <div class="step-content">
+                            <p><strong>Formula:</strong> A = πr² (guna π = 22/7)</p>
+                            
+                            <div class="substitution-box">
+                                <span class="step-label">📝 Gantikan nilai yang diberi:</span>
+                                <div class="formula-line">
+                                    <span>A =</span>
+                                    <span class="given-value">22/7</span>
+                                    <span class="operator">×</span>
+                                    <span class="given-value">${currentProblem.values.radius}</span>
+                                    <span class="operator">²</span>
+                                </div>
+                                <div class="formula-line">
+                                    <span>A =</span>
+                                    <span class="given-value">22/7</span>
+                                    <span class="operator">×</span>
+                                    <span class="given-value">${currentProblem.values.radius * currentProblem.values.radius}</span>
+                                </div>
+                                <div class="formula-line">
+                                    <span>A =</span>
+                                    <span class="input-box">?</span>
+                                </div>
+                            </div>
+                            
+                            <div class="input-group">
+                                <label>Masukkan jawapan A (meter persegi):</label>
+                                <input type="number" id="step2Input" placeholder="?" step="0.01">
+                            </div>
+                            
+                            <div class="button-group">
+                                <button class="btn btn-primary" onclick="checkStep2()">✓ Semak</button>
+                                <button class="btn btn-warning" onclick="showHint(2)">💡 Hint</button>
+                            </div>
+                            
+                            <div class="feedback" id="feedback2"></div>
+                        </div>
+                    </div>
+                `;
+                solverProgress.totalSteps = 2;
+                break;
+        }
+        
+        stepsContainer.innerHTML = stepsHTML;
+        
+        // Draw shape on solver canvas
+        drawSolverShape();
+    }
+    
+    function drawSolverShape() {
+        const canvas = document.getElementById('solverCanvas');
+        if (!canvas) return;
+        
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        const shape = currentProblem.shape;
+        
+        switch(shape) {
+            case 'square':
+                const sideLen = Math.min(currentProblem.values.side * 20, 250);
+                ctx.fillStyle = '#dbeafe';
+                ctx.fillRect(cx - sideLen/2, cy - sideLen/2, sideLen, sideLen);
+                ctx.strokeStyle = '#3b82f6';
+                ctx.lineWidth = 4;
+                ctx.strokeRect(cx - sideLen/2, cy - sideLen/2, sideLen, sideLen);
+                
+                ctx.fillStyle = '#1f2937';
+                ctx.font = 'bold 18px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('s = ' + currentProblem.values.side + 'm', cx, cy - sideLen/2 - 15);
+                ctx.save();
+                ctx.translate(cx - sideLen/2 - 30, cy);
+                ctx.rotate(-Math.PI / 2);
+                ctx.fillText('s = ' + currentProblem.values.side + 'm', 0, 0);
+                ctx.restore();
+                break;
+                
+            case 'rectangle':
+                const rectW = Math.min(currentProblem.values.length * 15, 280);
+                const rectH = Math.min(currentProblem.values.width * 15, 180);
+                ctx.fillStyle = '#e0e7ff';
+                ctx.fillRect(cx - rectW/2, cy - rectH/2, rectW, rectH);
+                ctx.strokeStyle = '#8b5cf6';
+                ctx.lineWidth = 4;
+                ctx.strokeRect(cx - rectW/2, cy - rectH/2, rectW, rectH);
+                
+                ctx.fillStyle = '#1f2937';
+                ctx.font = 'bold 18px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('l = ' + currentProblem.values.length + 'm', cx, cy - rectH/2 - 15);
+                ctx.save();
+                ctx.translate(cx - rectW/2 - 35, cy);
+                ctx.rotate(-Math.PI / 2);
+                ctx.fillText('w = ' + currentProblem.values.width + 'm', 0, 0);
+                ctx.restore();
+                break;
+                
+            case 'triangle':
+                const triBase = Math.min(currentProblem.values.base * 15, 260);
+                const triHeight = Math.min(currentProblem.values.height * 15, 200);
+                
+                ctx.fillStyle = '#dcfce7';
+                ctx.beginPath();
+                ctx.moveTo(cx, cy - triHeight/2);
+                ctx.lineTo(cx - triBase/2, cy + triHeight/2);
+                ctx.lineTo(cx + triBase/2, cy + triHeight/2);
+                ctx.closePath();
+                ctx.fill();
+                
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 4;
+                ctx.stroke();
+                
+                // Draw height line
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 3;
+                ctx.setLineDash([8, 5]);
+                ctx.beginPath();
+                ctx.moveTo(cx, cy - triHeight/2);
+                ctx.lineTo(cx, cy + triHeight/2);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                
+                ctx.fillStyle = '#1f2937';
+                ctx.font = 'bold 16px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('base = ' + currentProblem.values.base + 'm', cx, cy + triHeight/2 + 25);
+                
+                // Height label INSIDE the triangle (along the height line)
+                ctx.save();
+                ctx.translate(cx - 35, cy);
+                ctx.rotate(-Math.PI / 2);
+                ctx.fillStyle = '#ef4444';
+                ctx.font = 'bold 16px Arial';
+                ctx.fillText('h = ' + currentProblem.values.height + 'm', 0, 0);
+                ctx.restore();
+                
+                // Label sides
+                ctx.fillStyle = '#1f2937';
+                ctx.font = 'bold 14px Arial';
+                ctx.fillText(currentProblem.values.side1 + 'm', cx - triBase/3, cy);
+                ctx.fillText(currentProblem.values.side2 + 'm', cx + triBase/3, cy);
+                break;
+                
+            case 'trapezium':
+                const trapTop = Math.min(currentProblem.values.topSide * 12, 150);
+                const trapBottom = Math.min(currentProblem.values.bottomSide * 12, 240);
+                const trapH = Math.min(currentProblem.values.height * 12, 140);
+                
+                ctx.fillStyle = '#fef3c7';
+                ctx.beginPath();
+                ctx.moveTo(cx - trapTop/2, cy - trapH/2);
+                ctx.lineTo(cx + trapTop/2, cy - trapH/2);
+                ctx.lineTo(cx + trapBottom/2, cy + trapH/2);
+                ctx.lineTo(cx - trapBottom/2, cy + trapH/2);
+                ctx.closePath();
+                ctx.fill();
+                
+                ctx.strokeStyle = '#f59e0b';
+                ctx.lineWidth = 4;
+                ctx.stroke();
+                
+                // Draw height line INSIDE trapezium
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 3;
+                ctx.setLineDash([8, 5]);
+                ctx.beginPath();
+                ctx.moveTo(cx + trapTop/2 - 15, cy - trapH/2);
+                ctx.lineTo(cx + trapTop/2 - 15, cy + trapH/2);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                
+                ctx.fillStyle = '#1f2937';
+                ctx.font = 'bold 16px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('a = ' + currentProblem.values.topSide + 'm', cx, cy - trapH/2 - 15);
+                ctx.fillText('b = ' + currentProblem.values.bottomSide + 'm', cx, cy + trapH/2 + 25);
+                
+                // Height label INSIDE the trapezium (rotated along the height line)
+                ctx.save();
+                ctx.translate(cx + trapTop/2 + 15, cy);
+                ctx.rotate(-Math.PI / 2);
+                ctx.fillStyle = '#ef4444';
+                ctx.font = 'bold 16px Arial';
+                ctx.fillText('h = ' + currentProblem.values.height + 'm', 0, 0);
+                ctx.restore();
+                
+                // Label sides
+                ctx.fillStyle = '#1f2937';
+                ctx.font = 'bold 14px Arial';
+                ctx.fillText(currentProblem.values.side1 + 'm', cx - (trapTop + trapBottom)/4 - 20, cy);
+                ctx.fillText(currentProblem.values.side2 + 'm', cx + (trapTop + trapBottom)/4 + 20, cy);
+                break;
+                
+            case 'circle':
+                const radius = Math.min(currentProblem.values.radius * 15, 140);
+                ctx.fillStyle = '#e0e7ff';
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#8b5cf6';
+                ctx.lineWidth = 4;
+                ctx.stroke();
+                
+                // Draw radius line
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.lineTo(cx + radius, cy);
+                ctx.stroke();
+                
+                ctx.fillStyle = '#1f2937';
+                ctx.font = 'bold 18px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('r = ' + currentProblem.values.radius + 'm', cx + radius/2, cy - 15);
+                break;
+        }
+    }
+    
+    function resetProgress() {
+        solverProgress.currentStep = 1;
+        solverProgress.completedSteps = [];
+        solverProgress.hintsUsed = {};
+        updateProgressBar();
+    }
+    
+    function updateProgressBar() {
+        const percentage = (solverProgress.completedSteps.length / solverProgress.totalSteps) * 100;
+        document.getElementById('progressFill').style.width = percentage + '%';
+        document.getElementById('progressFill').textContent = Math.round(percentage) + '%';
+    }
+    
+    // ============================================
+    // SOLVER - CHECK STEPS
+    // ============================================
+    
+    function checkStep1() {
+        const input = parseFloat(document.getElementById('step1Input').value);
+        const feedback = document.getElementById('feedback1');
+        let correct;
+        
+        if (currentProblem.shape === 'circle') {
+            correct = currentProblem.correctAnswers.circumference;
+        } else {
+            correct = currentProblem.correctAnswers.perimeter;
+        }
+        
+        const tolerance = 1;
+        
+        if (Math.abs(input - correct) < tolerance) {
+            feedback.className = 'feedback success';
+            feedback.innerHTML = '<span class="feedback-icon">✓</span> Betul! Excellent!';
+            feedback.style.display = 'flex';
+            
+            document.getElementById('step1Input').classList.add('correct');
+            
+            if (!solverProgress.completedSteps.includes(1)) {
+                solverProgress.completedSteps.push(1);
+            }
+            
+            setTimeout(() => {
+                document.getElementById('step2').classList.add('active');
+                updateProgressBar();
+            }, 1000);
+        } else {
+            feedback.className = 'feedback error';
+            feedback.innerHTML = '<span class="feedback-icon">✗</span> Cuba lagi. Semak kira-kira anda.';
+            feedback.style.display = 'flex';
+            
+            document.getElementById('step1Input').classList.add('incorrect');
+            setTimeout(() => {
+                document.getElementById('step1Input').classList.remove('incorrect');
+            }, 500);
+        }
+    }
+    
+    function checkStep2() {
+        const input = parseFloat(document.getElementById('step2Input').value);
+        const correct = currentProblem.correctAnswers.area;
+        const feedback = document.getElementById('feedback2');
+        const tolerance = 1;
+        
+        if (Math.abs(input - correct) < tolerance) {
+            feedback.className = 'feedback success';
+            feedback.innerHTML = '<span class="feedback-icon">✓</span> Perfect! Semua betul! 🎉';
+            feedback.style.display = 'flex';
+            
+            document.getElementById('step2Input').classList.add('correct');
+            
+            if (!solverProgress.completedSteps.includes(2)) {
+                solverProgress.completedSteps.push(2);
+            }
+            
+            updateProgressBar();
+        } else {
+            feedback.className = 'feedback error';
+            feedback.innerHTML = '<span class="feedback-icon">✗</span> Cuba lagi. Semak formula dan kira-kira anda.';
+            feedback.style.display = 'flex';
+            
+            document.getElementById('step2Input').classList.add('incorrect');
+            setTimeout(() => {
+                document.getElementById('step2Input').classList.remove('incorrect');
+            }, 500);
+        }
+    }
+    
+    function showHint(step) {
+        const hints = {
+            1: {
+                square: 'Tambah semua 4 sisi: ' + currentProblem.values.side + ' + ' + currentProblem.values.side + ' + ' + currentProblem.values.side + ' + ' + currentProblem.values.side,
+                rectangle: 'Tambah semua 4 sisi: ' + currentProblem.values.length + ' + ' + currentProblem.values.width + ' + ' + currentProblem.values.length + ' + ' + currentProblem.values.width,
+                triangle: 'Tambah semua tiga sisi: ' + currentProblem.values.base + ' + ' + currentProblem.values.side1 + ' + ' + currentProblem.values.side2,
+                trapezium: 'Tambah semua empat sisi: ' + currentProblem.values.topSide + ' + ' + currentProblem.values.bottomSide + ' + ' + currentProblem.values.side1 + ' + ' + currentProblem.values.side2,
+                circle: 'Guna C = 2πr = 2 × (22/7) × ' + currentProblem.values.radius + ' = ' + currentProblem.correctAnswers.circumference.toFixed(2)
+            },
+            2: {
+                square: 'Guna A = s². Darab ' + currentProblem.values.side + ' × ' + currentProblem.values.side,
+                rectangle: 'Guna A = l × w. Darab ' + currentProblem.values.length + ' × ' + currentProblem.values.width,
+                triangle: 'Guna A = ½ × base × height = ½ × ' + currentProblem.values.base + ' × ' + currentProblem.values.height,
+                trapezium: 'Guna A = ½(a + b) × h = ½(' + currentProblem.values.topSide + ' + ' + currentProblem.values.bottomSide + ') × ' + currentProblem.values.height,
+                circle: 'Guna A = πr² = (22/7) × ' + currentProblem.values.radius + '² = ' + currentProblem.correctAnswers.area.toFixed(2)
+            }
+        };
+        
+        const feedback = document.getElementById('feedback' + step);
+        feedback.className = 'feedback hint';
+        feedback.innerHTML = '<span class="feedback-icon">💡</span> ' + hints[step][currentProblem.shape];
+        feedback.style.display = 'flex';
+    }
+    
+    // ============================================
+    // PRACTICE MODE
+    // ============================================
+    
+    function setDifficulty(level) {
+        practiceData.difficulty = level;
+        
+        const buttons = document.querySelectorAll('.difficulty-btn');
+        buttons.forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+        
+        generatePractice();
+    }
+    
+    function generatePractice() {
+        // Hide previous solution
+        document.getElementById('practiceSolution').style.display = 'none';
+        document.getElementById('practiceFeedback').style.display = 'none';
+        
+        const shapes = ['square', 'rectangle', 'triangle', 'trapezium', 'circle'];
+        const shape = shapes[Math.floor(Math.random() * shapes.length)];
+        
+        let question = { shape: shape, values: {}, answers: {} };
+        
+        const diff = practiceData.difficulty;
+        
+        switch(shape) {
+            case 'square':
+                if (diff === 'easy') question.values.side = Math.floor(Math.random() * 6) + 4; // 4-10
+                else if (diff === 'medium') question.values.side = Math.floor(Math.random() * 10) + 8; // 8-18
+                else question.values.side = Math.floor(Math.random() * 15) + 15; // 15-30
+                
+                question.answers.perimeter = 4 * question.values.side;
+                question.answers.area = question.values.side * question.values.side;
+                break;
+                
+            case 'rectangle':
+                if (diff === 'easy') {
+                    question.values.length = Math.floor(Math.random() * 6) + 5; // 5-11
+                    question.values.width = Math.floor(Math.random() * 5) + 3; // 3-8
+                } else if (diff === 'medium') {
+                    question.values.length = Math.floor(Math.random() * 10) + 10; // 10-20
+                    question.values.width = Math.floor(Math.random() * 8) + 6; // 6-14
+                } else {
+                    question.values.length = Math.floor(Math.random() * 15) + 20; // 20-35
+                    question.values.width = Math.floor(Math.random() * 12) + 10; // 10-22
+                }
+                
+                question.answers.perimeter = 2 * (question.values.length + question.values.width);
+                question.answers.area = question.values.length * question.values.width;
+                break;
+                
+            case 'triangle':
+                if (diff === 'easy') {
+                    question.values.base = Math.floor(Math.random() * 5) + 5; // 5-10
+                    question.values.height = Math.floor(Math.random() * 5) + 4; // 4-9
+                    question.values.side1 = Math.floor(Math.random() * 4) + 6; // 6-10
+                    question.values.side2 = Math.floor(Math.random() * 4) + 6; // 6-10
+                } else if (diff === 'medium') {
+                    question.values.base = Math.floor(Math.random() * 8) + 8; // 8-16
+                    question.values.height = Math.floor(Math.random() * 8) + 6; // 6-14
+                    question.values.side1 = Math.floor(Math.random() * 6) + 8; // 8-14
+                    question.values.side2 = Math.floor(Math.random() * 6) + 8; // 8-14
+                } else {
+                    question.values.base = Math.floor(Math.random() * 12) + 15; // 15-27
+                    question.values.height = Math.floor(Math.random() * 10) + 10; // 10-20
+                    question.values.side1 = Math.floor(Math.random() * 8) + 12; // 12-20
+                    question.values.side2 = Math.floor(Math.random() * 8) + 12; // 12-20
+                }
+                
+                question.answers.perimeter = question.values.base + question.values.side1 + question.values.side2;
+                question.answers.area = 0.5 * question.values.base * question.values.height;
+                break;
+                
+            case 'trapezium':
+                if (diff === 'easy') {
+                    question.values.topSide = Math.floor(Math.random() * 4) + 4; // 4-8
+                    question.values.bottomSide = Math.floor(Math.random() * 5) + 8; // 8-13
+                    question.values.height = Math.floor(Math.random() * 4) + 4; // 4-8
+                    question.values.side1 = Math.floor(Math.random() * 3) + 5; // 5-8
+                    question.values.side2 = Math.floor(Math.random() * 3) + 5; // 5-8
+                } else if (diff === 'medium') {
+                    question.values.topSide = Math.floor(Math.random() * 6) + 6; // 6-12
+                    question.values.bottomSide = Math.floor(Math.random() * 8) + 12; // 12-20
+                    question.values.height = Math.floor(Math.random() * 6) + 6; // 6-12
+                    question.values.side1 = Math.floor(Math.random() * 5) + 7; // 7-12
+                    question.values.side2 = Math.floor(Math.random() * 5) + 7; // 7-12
+                } else {
+                    question.values.topSide = Math.floor(Math.random() * 10) + 10; // 10-20
+                    question.values.bottomSide = Math.floor(Math.random() * 12) + 20; // 20-32
+                    question.values.height = Math.floor(Math.random() * 8) + 10; // 10-18
+                    question.values.side1 = Math.floor(Math.random() * 6) + 10; // 10-16
+                    question.values.side2 = Math.floor(Math.random() * 6) + 10; // 10-16
+                }
+                
+                question.answers.perimeter = question.values.topSide + question.values.bottomSide + question.values.side1 + question.values.side2;
+                question.answers.area = 0.5 * (question.values.topSide + question.values.bottomSide) * question.values.height;
+                break;
+                
+            case 'circle':
+                if (diff === 'easy') question.values.radius = 7; // Use 7 for easy π calculation
+                else if (diff === 'medium') question.values.radius = 14; // Use 14
+                else question.values.radius = 21; // Use 21
+                
+                question.answers.circumference = 2 * (22/7) * question.values.radius;
+                question.answers.area = (22/7) * question.values.radius * question.values.radius;
+                break;
+        }
+        
+        practiceData.currentQuestion = question;
+        
+        // Display question
+        displayPracticeQuestion(question);
+        
+        // Draw shape
+        drawPracticeShape(question);
+    }
+    
+    function displayPracticeQuestion(question) {
+        const questionDiv = document.getElementById('practiceQuestion');
+        const inputsDiv = document.getElementById('practiceInputs');
+        
+        let questionHTML = '';
+        let inputsHTML = '';
+        
+        switch(question.shape) {
+            case 'square':
+                questionHTML = `
+                    <strong>Shape: Square (Segi Empat Sama)</strong><br>
+                    Side = ${question.values.side}m<br><br>
+                    Kira perimeter dan area.
+                `;
+                inputsHTML = `
+                    <div class="input-group">
+                        <label>Perimeter (m):</label>
+                        <input type="number" id="practicePerimeter" placeholder="?" step="0.01">
+                    </div>
+                    <div class="input-group">
+                        <label>Area (m²):</label>
+                        <input type="number" id="practiceArea" placeholder="?" step="0.01">
+                    </div>
+                `;
+                break;
+                
+            case 'rectangle':
+                questionHTML = `
+                    <strong>Shape: Rectangle (Segi Empat Tepat)</strong><br>
+                    Length = ${question.values.length}m, Width = ${question.values.width}m<br><br>
+                    Kira perimeter dan area.
+                `;
+                inputsHTML = `
+                    <div class="input-group">
+                        <label>Perimeter (m):</label>
+                        <input type="number" id="practicePerimeter" placeholder="?" step="0.01">
+                    </div>
+                    <div class="input-group">
+                        <label>Area (m²):</label>
+                        <input type="number" id="practiceArea" placeholder="?" step="0.01">
+                    </div>
+                `;
+                break;
+                
+            case 'triangle':
+                questionHTML = `
+                    <strong>Shape: Triangle (Segi Tiga)</strong><br>
+                    Base = ${question.values.base}m, Height = ${question.values.height}m<br>
+                    Sisi lain: ${question.values.side1}m dan ${question.values.side2}m<br><br>
+                    Kira perimeter dan area.
+                `;
+                inputsHTML = `
+                    <div class="input-group">
+                        <label>Perimeter (m):</label>
+                        <input type="number" id="practicePerimeter" placeholder="?" step="0.01">
+                    </div>
+                    <div class="input-group">
+                        <label>Area (m²):</label>
+                        <input type="number" id="practiceArea" placeholder="?" step="0.01">
+                    </div>
+                `;
+                break;
+                
+            case 'trapezium':
+                questionHTML = `
+                    <strong>Shape: Trapezium</strong><br>
+                    Parallel sides: ${question.values.topSide}m dan ${question.values.bottomSide}m<br>
+                    Height: ${question.values.height}m<br>
+                    Sisi lain: ${question.values.side1}m dan ${question.values.side2}m<br><br>
+                    Kira perimeter dan area.
+                `;
+                inputsHTML = `
+                    <div class="input-group">
+                        <label>Perimeter (m):</label>
+                        <input type="number" id="practicePerimeter" placeholder="?" step="0.01">
+                    </div>
+                    <div class="input-group">
+                        <label>Area (m²):</label>
+                        <input type="number" id="practiceArea" placeholder="?" step="0.01">
+                    </div>
+                `;
+                break;
+                
+            case 'circle':
+                questionHTML = `
+                    <strong>Shape: Circle (Bulatan)</strong><br>
+                    Radius = ${question.values.radius}m<br>
+                    (Guna π = 22/7)<br><br>
+                    Kira circumference dan area.
+                `;
+                inputsHTML = `
+                    <div class="input-group">
+                        <label>Circumference (m):</label>
+                        <input type="number" id="practiceCircumference" placeholder="?" step="0.01">
+                    </div>
+                    <div class="input-group">
+                        <label>Area (m²):</label>
+                        <input type="number" id="practiceArea" placeholder="?" step="0.01">
+                    </div>
+                `;
+                break;
+        }
+        
+        questionDiv.innerHTML = questionHTML;
+        inputsDiv.innerHTML = inputsHTML;
+    }
+    
+    function drawPracticeShape(question) {
+        const canvas = document.getElementById('practiceCanvas');
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        
+        switch(question.shape) {
+            case 'square':
+                const sideLen = Math.min(question.values.side * 15, 200);
+                ctx.fillStyle = '#dbeafe';
+                ctx.fillRect(cx - sideLen/2, cy - sideLen/2, sideLen, sideLen);
+                ctx.strokeStyle = '#3b82f6';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(cx - sideLen/2, cy - sideLen/2, sideLen, sideLen);
+                
+                ctx.fillStyle = '#1f2937';
+                ctx.font = 'bold 16px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(question.values.side + 'm', cx, cy - sideLen/2 - 10);
+                break;
+                
+            case 'rectangle':
+                const rectW = Math.min(question.values.length * 10, 250);
+                const rectH = Math.min(question.values.width * 10, 150);
+                ctx.fillStyle = '#e0e7ff';
+                ctx.fillRect(cx - rectW/2, cy - rectH/2, rectW, rectH);
+                ctx.strokeStyle = '#8b5cf6';
+                ctx.lineWidth = 3;
+                ctx.strokeRect(cx - rectW/2, cy - rectH/2, rectW, rectH);
+                
+                ctx.fillStyle = '#1f2937';
+                ctx.font = 'bold 16px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(question.values.length + 'm', cx, cy - rectH/2 - 10);
+                ctx.fillText(question.values.width + 'm', cx - rectW/2 - 30, cy);
+                break;
+                
+            case 'triangle':
+                const triBase = Math.min(question.values.base * 12, 220);
+                const triHeight = Math.min(question.values.height * 12, 180);
+                
+                ctx.fillStyle = '#dcfce7';
+                ctx.beginPath();
+                ctx.moveTo(cx, cy - triHeight/2);
+                ctx.lineTo(cx - triBase/2, cy + triHeight/2);
+                ctx.lineTo(cx + triBase/2, cy + triHeight/2);
+                ctx.closePath();
+                ctx.fill();
+                
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                
+                // Draw height line
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                ctx.moveTo(cx, cy - triHeight/2);
+                ctx.lineTo(cx, cy + triHeight/2);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                
+                ctx.fillStyle = '#1f2937';
+                ctx.font = 'bold 14px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('b=' + question.values.base + 'm', cx, cy + triHeight/2 + 20);
+                
+                // Height label INSIDE the triangle
+                ctx.save();
+                ctx.translate(cx - 30, cy);
+                ctx.rotate(-Math.PI / 2);
+                ctx.fillStyle = '#ef4444';
+                ctx.font = 'bold 14px Arial';
+                ctx.fillText('h=' + question.values.height + 'm', 0, 0);
+                ctx.restore();
+                break;
+                
+            case 'trapezium':
+                const trapTop = Math.min(question.values.topSide * 8, 120);
+                const trapBottom = Math.min(question.values.bottomSide * 8, 200);
+                const trapH = Math.min(question.values.height * 10, 120);
+                
+                ctx.fillStyle = '#fef3c7';
+                ctx.beginPath();
+                ctx.moveTo(cx - trapTop/2, cy - trapH/2);
+                ctx.lineTo(cx + trapTop/2, cy - trapH/2);
+                ctx.lineTo(cx + trapBottom/2, cy + trapH/2);
+                ctx.lineTo(cx - trapBottom/2, cy + trapH/2);
+                ctx.closePath();
+                ctx.fill();
+                
+                ctx.strokeStyle = '#f59e0b';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                
+                // Draw height line INSIDE
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([5, 5]);
+                ctx.beginPath();
+                ctx.moveTo(cx + trapTop/2 - 10, cy - trapH/2);
+                ctx.lineTo(cx + trapTop/2 - 10, cy + trapH/2);
+                ctx.stroke();
+                ctx.setLineDash([]);
+                
+                ctx.fillStyle = '#1f2937';
+                ctx.font = 'bold 14px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('a=' + question.values.topSide + 'm', cx, cy - trapH/2 - 10);
+                ctx.fillText('b=' + question.values.bottomSide + 'm', cx, cy + trapH/2 + 20);
+                
+                // Height label INSIDE the trapezium
+                ctx.save();
+                ctx.translate(cx + trapTop/2 + 20, cy);
+                ctx.rotate(-Math.PI / 2);
+                ctx.fillStyle = '#ef4444';
+                ctx.font = 'bold 14px Arial';
+                ctx.fillText('h=' + question.values.height + 'm', 0, 0);
+                ctx.restore();
+                break;
+                
+            case 'circle':
+                const radius = Math.min(question.values.radius * 8, 120);
+                ctx.fillStyle = '#e0e7ff';
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.strokeStyle = '#8b5cf6';
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.lineTo(cx + radius, cy);
+                ctx.stroke();
+                
+                ctx.fillStyle = '#1f2937';
+                ctx.font = 'bold 16px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText('r = ' + question.values.radius + 'm', cx + radius/2, cy - 10);
+                break;
+        }
+    }
+
+    function checkPractice() {
+        const question = practiceData.currentQuestion;
+        const feedback = document.getElementById('practiceFeedback');
+        
+        let correct = true;
+        let perimeterCorrect = false;
+        let areaCorrect = false;
+        
+        if (question.shape === 'circle') {
+            const circumferenceInput = parseFloat(document.getElementById('practiceCircumference').value);
+            const areaInput = parseFloat(document.getElementById('practiceArea').value);
+            
+            perimeterCorrect = Math.abs(circumferenceInput - question.answers.circumference) < 1;
+            areaCorrect = Math.abs(areaInput - question.answers.area) < 1;
+        } else {
+            const perimeterInput = parseFloat(document.getElementById('practicePerimeter').value);
+            const areaInput = parseFloat(document.getElementById('practiceArea').value);
+            
+            perimeterCorrect = Math.abs(perimeterInput - question.answers.perimeter) < 1;
+            areaCorrect = Math.abs(areaInput - question.answers.area) < 1;
+        }
+        
+        correct = perimeterCorrect && areaCorrect;
+        
+        practiceData.total++;
+        
+        if (correct) {
+            practiceData.correct++;
+            feedback.className = 'feedback success';
+            feedback.innerHTML = '<span class="feedback-icon">✓</span> Perfect! Semua jawapan betul!';
+        } else if (perimeterCorrect || areaCorrect) {
+            feedback.className = 'feedback hint';
+            feedback.innerHTML = '<span class="feedback-icon">⚠</span> Sebahagian jawapan betul. Cuba semak yang salah.';
+        } else {
+            feedback.className = 'feedback error';
+            feedback.innerHTML = '<span class="feedback-icon">✗</span> Cuba lagi atau klik "Show Solution" untuk tengok cara selesaikan.';
+        }
+        
+        feedback.style.display = 'flex';
+        
+        // Update score
+        const accuracy = Math.round((practiceData.correct / practiceData.total) * 100);
+        document.getElementById('practiceScore').textContent = `${practiceData.correct} / ${practiceData.total}`;
+        document.getElementById('practiceAccuracy').textContent = accuracy + '%';
+    }
+
+    function showPracticeSolution() {
+        const question = practiceData.currentQuestion;
+        const solutionDiv = document.getElementById('practiceSolution');
+        
+        let solutionHTML = '<h4 style="color: var(--primary-color); margin-bottom: 15px;">Solution:</h4>';
+        
+        switch(question.shape) {
+            case 'square':
+                solutionHTML += `
+                    <div class="worked-step">
+                        <strong>Step 1: Perimeter</strong><br>
+                        P = s + s + s + s<br>
+                        P = <span class="given-val">${question.values.side}</span> <span class="operator-val">+</span> <span class="given-val">${question.values.side}</span> <span class="operator-val">+</span> <span class="given-val">${question.values.side}</span> <span class="operator-val">+</span> <span class="given-val">${question.values.side}</span> = <span class="result-val">${question.answers.perimeter}m</span>
+                    </div>
+                    <div class="worked-step">
+                        <strong>Step 2: Area</strong><br>
+                        A = s² = <span class="given-val">${question.values.side}</span><span class="operator-val">²</span> = <span class="given-val">${question.values.side}</span> <span class="operator-val">×</span> <span class="given-val">${question.values.side}</span> = <span class="result-val">${question.answers.area}m²</span>
+                    </div>
+                `;
+                break;
+                
+            case 'rectangle':
+                solutionHTML += `
+                    <div class="worked-step">
+                        <strong>Step 1: Perimeter</strong><br>
+                        P = l + w + l + w<br>
+                        P = <span class="given-val">${question.values.length}</span> <span class="operator-val">+</span> <span class="given-val">${question.values.width}</span> <span class="operator-val">+</span> <span class="given-val">${question.values.length}</span> <span class="operator-val">+</span> <span class="given-val">${question.values.width}</span> = <span class="result-val">${question.answers.perimeter}m</span>
+                    </div>
+                    <div class="worked-step">
+                        <strong>Step 2: Area</strong><br>
+                        A = l × w = <span class="given-val">${question.values.length}</span> <span class="operator-val">×</span> <span class="given-val">${question.values.width}</span> = <span class="result-val">${question.answers.area}m²</span>
+                    </div>
+                `;
+                break;
+                
+            case 'triangle':
+                solutionHTML += `
+                    <div class="worked-step">
+                        <strong>Step 1: Perimeter</strong><br>
+                        P = a + b + c = <span class="given-val">${question.values.base}</span> <span class="operator-val">+</span> <span class="given-val">${question.values.side1}</span> <span class="operator-val">+</span> <span class="given-val">${question.values.side2}</span> = <span class="result-val">${question.answers.perimeter}m</span>
+                    </div>
+                    <div class="worked-step">
+                        <strong>Step 2: Area</strong><br>
+                        A = ½ × b × h = <span class="given-val">½</span> <span class="operator-val">×</span> <span class="given-val">${question.values.base}</span> <span class="operator-val">×</span> <span class="given-val">${question.values.height}</span> = <span class="result-val">${question.answers.area.toFixed(1)}m²</span>
+                    </div>
+                `;
+                break;
+                
+            case 'trapezium':
+                solutionHTML += `
+                    <div class="worked-step">
+                        <strong>Step 1: Perimeter</strong><br>
+                        P = a + b + c + d = <span class="given-val">${question.values.topSide}</span> <span class="operator-val">+</span> <span class="given-val">${question.values.bottomSide}</span> <span class="operator-val">+</span> <span class="given-val">${question.values.side1}</span> <span class="operator-val">+</span> <span class="given-val">${question.values.side2}</span> = <span class="result-val">${question.answers.perimeter}m</span>
+                    </div>
+                    <div class="worked-step">
+                        <strong>Step 2: Area</strong><br>
+                        A = ½(a + b) × h = <span class="given-val">½</span><span class="operator-val">(</span><span class="given-val">${question.values.topSide}</span> <span class="operator-val">+</span> <span class="given-val">${question.values.bottomSide}</span><span class="operator-val">)</span> <span class="operator-val">×</span> <span class="given-val">${question.values.height}</span> = <span class="given-val">½</span> <span class="operator-val">×</span> <span class="given-val">${question.values.topSide + question.values.bottomSide}</span> <span class="operator-val">×</span> <span class="given-val">${question.values.height}</span> = <span class="result-val">${question.answers.area.toFixed(1)}m²</span>
+                    </div>
+                `;
+                break;
+                
+            case 'circle':
+                solutionHTML += `
+                    <div class="worked-step">
+                        <strong>Step 1: Circumference</strong><br>
+                        C = 2πr = <span class="given-val">2</span> <span class="operator-val">×</span> <span class="given-val">(22/7)</span> <span class="operator-val">×</span> <span class="given-val">${question.values.radius}</span> = <span class="result-val">${question.answers.circumference.toFixed(2)}m</span>
+                    </div>
+                    <div class="worked-step">
+                        <strong>Step 2: Area</strong><br>
+                        A = πr² = <span class="given-val">(22/7)</span> <span class="operator-val">×</span> <span class="given-val">${question.values.radius}</span><span class="operator-val">²</span> = <span class="given-val">(22/7)</span> <span class="operator-val">×</span> <span class="given-val">${question.values.radius * question.values.radius}</span> = <span class="result-val">${question.answers.area.toFixed(2)}m²</span>
+                    </div>
+                `;
+                break;
+        }
+        
+        solutionDiv.innerHTML = solutionHTML;
+        solutionDiv.style.display = 'block';
+    }
+
+    // ============================================
+    // INITIALIZATION
+    // ============================================
+    
+    window.onload = function() {
+        // Initialize story canvases
+        updateStory1();
+        updateStory2();
+        
+        // Initialize formula display
+        showFormula('square');
+        
+        // Draw example canvases
+        setTimeout(drawExampleCanvases, 100);
+        
+        // Generate initial solver problem
+        setTimeout(() => {
+            generateSolver('square');
+        }, 200);
+        
+        console.log('✅ Perimeter & Area Application loaded successfully!');
+    };
+</script>
+</body>
+</html>
