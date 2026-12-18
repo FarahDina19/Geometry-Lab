@@ -1430,7 +1430,8 @@
         buttons.forEach(btn => btn.classList.remove('active'));
         
         // Find and activate the clicked button
-        if (event && event.target) {
+        // window.event on page load targets the window, which has no classList, so check for an element.
+        if (event && event.target && event.target.classList) {
             event.target.classList.add('active');
         } else {
             // On initial load, find button for this shape
@@ -1689,7 +1690,7 @@
         buttons.forEach(btn => btn.classList.remove('active'));
         
         // Find and activate the clicked button
-        if (event && event.target) {
+        if (event && event.target && event.target.classList) {
             event.target.classList.add('active');
         } else {
             // On initial load, activate the first button
