@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geometry Lab</title>
+    <meta name="claude:search" content="Interactive website for Form 3 mathematics geometry. Five curriculum topics (straight lines and angles, Pythagoras theorem, perimeters and areas, surface areas and volumes, circular measures) with visual notes, embedded interactive apps and practice. Dark neon style. Also called a geometry learning hub.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: { extend: {
+                fontFamily: { display: ['Space Grotesk', 'sans-serif'], body: ['Inter', 'sans-serif'] },
+                colors: { base: '#05050a', panel: '#0b0b14', text: '#c9c9d6', magenta: '#e040fb', violet: '#7c4dff', cyan: '#22d3ee', lime: '#a3e635' },
+                backgroundImage: { 'neon-gradient': 'linear-gradient(135deg, #e040fb, #7c4dff, #22d3ee)', 'glass-gradient': 'linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%)' }
+            } }
+        }
+    </script>
+    <style>
+        .text-gradient { background: linear-gradient(135deg, #e040fb, #7c4dff, #22d3ee); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .card-hover { transition: transform .3s ease-out, box-shadow .3s ease-out, border-color .3s ease-out; }
+        .card-hover:hover, .card-hover:focus-visible { transform: translateY(-5px); box-shadow: 0 10px 30px -10px rgba(124,77,255,.3); border-color: rgba(124,77,255,.5); }
+        .ambient-glow { animation: pulse-glow 8s infinite alternate ease-in-out; }
+        @keyframes pulse-glow { 0% { opacity: .3; filter: blur(60px); transform: scale(1); } 100% { opacity: .6; filter: blur(80px); transform: scale(1.1); } }
+        @media (prefers-reduced-motion: reduce) { .ambient-glow { animation: none; } .card-hover { transition: none; } html { scroll-behavior: auto; } }
+        .tab-btn[aria-selected="true"] { background: linear-gradient(135deg, #e040fb, #7c4dff, #22d3ee); color: #fff; }
+        .notes-grid article { background: rgba(255,255,255,.03); }
+        dialog::backdrop { background: rgba(5,5,10,.8); backdrop-filter: blur(6px); }
+    </style>
+</head>
+<body class="bg-base text-text font-body antialiased overflow-x-hidden">
+
+<nav class="fixed w-full z-50 top-0 bg-base/80 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-[1440px] mx-auto px-6 h-20 flex items-center justify-between">
+        <a href="#top" class="flex items-center gap-3" aria-label="Geometry Lab home">
+            <span class="w-8 h-8 rounded bg-neon-gradient flex items-center justify-center text-white font-bold">◇</span>
+            <span class="font-display font-bold text-xl text-white tracking-tight">Geometry Lab</span>
+        </a>
+        <div class="hidden md:flex items-center gap-8">
+            <a href="#topics" class="text-sm font-medium hover:text-white transition-colors">Topics</a>
+            <a href="#apps" class="text-sm font-medium hover:text-white transition-colors">Apps</a>
+            <a href="#about" class="text-sm font-medium hover:text-white transition-colors">About</a>
+        </div>
+        <a href="#topics" class="px-6 py-2.5 rounded-full bg-neon-gradient text-white text-sm font-bold tracking-wide hover:shadow-[0_0_20px_rgba(124,77,255,0.5)] transition-all">Get Started</a>
+    </div>
+</nav>
+
+<main id="top" class="pt-32 pb-24 relative">
+    <div class="absolute top-0 left-1/4 w-[600px] h-[600px] bg-violet/20 rounded-full ambient-glow -z-10 mix-blend-screen pointer-events-none"></div>
+    <div class="absolute top-1/4 right-1/4 w-[400px] h-[400px] bg-cyan/20 rounded-full ambient-glow -z-10 mix-blend-screen pointer-events-none" style="animation-delay:-4s"></div>
+
+    <section class="max-w-[1200px] mx-auto px-6 text-center mb-32">
+        <h1 class="font-display text-6xl md:text-8xl font-bold tracking-tighter text-white mb-6 leading-tight">
+            Master Form 3 <br><span class="text-gradient">Mathematics</span>
+        </h1>
+        <p class="text-xl max-w-2xl mx-auto mb-10 text-text/80 leading-relaxed">
+            Explore geometry through visual notes, interactive apps and 3D playgrounds designed for deeper understanding.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4">
+            <a href="#topics" class="px-8 py-4 rounded-full bg-white/5 border border-white/10 text-white font-medium hover:bg-white/10 transition-colors">Explore Topics</a>
+            <a href="#apps" class="px-8 py-4 rounded-full bg-neon-gradient text-white font-bold hover:shadow-[0_0_30px_rgba(124,77,255,0.6)] transition-all">Launch Labs →</a>
+        </div>
+    </section>
+
+    <section id="topics" class="max-w-[1440px] mx-auto px-6 mb-32 scroll-mt-28">
+        <div class="text-center mb-16">
+            <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-4">Curriculum <span class="text-gradient">Topics</span></h2>
+            <p class="text-lg text-text/70">Select a topic to open its notes and app.</p>
+        </div>
+        <div id="topic-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <section id="apps" class="max-w-[1440px] mx-auto px-6 mb-32 scroll-mt-28">
+        <div class="text-center mb-16">
+            <h2 class="font-display text-4xl md:text-5xl font-bold text-white mb-4">Interactive <span class="text-gradient">Labs</span></h2>
+            <p class="text-lg text-text/70">Visualise mathematical concepts through interactive applications.</p>
+        </div>
+        <div id="app-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8"></div>
+    </section>
+
+    <section id="about" class="max-w-[1000px] mx-auto px-6 mb-10 scroll-mt-28 text-center">
+        <h2 class="font-display text-3xl font-bold text-white mb-4">About <span class="text-gradient">Geometry Lab</span></h2>
+        <p class="text-text/70 leading-relaxed">Built for Form 3 mathematics teachers and students. Progress is kept in your browser only.</p>
+    </section>
+</main>
+
+<!-- Topic dialog -->
+<dialog id="topic-dialog" class="bg-panel text-text rounded-3xl border border-white/10 p-0 w-[min(1100px,94vw)] max-h-[90vh] overflow-hidden">
+    <div class="flex items-center justify-between p-6 border-b border-white/10">
+        <div>
+            <span id="td-code" class="inline-block px-3 py-1 rounded-full text-xs font-bold mb-2"></span>
+            <h3 id="td-title" class="font-display text-2xl font-bold text-white"></h3>
+        </div>
+        <button data-close class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white text-sm hover:bg-white/10" aria-label="Close">Close ✕</button>
+    </div>
+    <div class="p-6 overflow-y-auto max-h-[70vh]">
+        <div role="tablist" class="flex gap-2 mb-6">
+            <button role="tab" id="tab-notes" aria-selected="true" aria-controls="panel-notes" class="tab-btn px-5 py-2 rounded-full border border-white/10 text-sm font-medium">Notes</button>
+            <button role="tab" id="tab-app" aria-selected="false" aria-controls="panel-app" class="tab-btn px-5 py-2 rounded-full border border-white/10 text-sm font-medium">App</button>
+        </div>
+        <div id="panel-notes" role="tabpanel" aria-labelledby="tab-notes">
+            <p id="td-goal" class="text-text/80 mb-6"></p>
+            <div id="td-notes" class="notes-grid grid md:grid-cols-2 gap-4 mb-6"></div>
+            <div class="rounded-2xl border border-white/10 p-5">
+                <span class="text-xs font-bold tracking-widest text-cyan">WORKED EXAMPLE</span>
+                <p id="td-example" class="mt-2 text-text/80"></p>
+            </div>
+        </div>
+        <div id="panel-app" role="tabpanel" aria-labelledby="tab-app" hidden>
+            <div id="td-app" class="rounded-2xl overflow-hidden border border-white/10 bg-base"></div>
+        </div>
+    </div>
+</dialog>
+
+<!-- App dialog -->
+<dialog id="app-dialog" class="bg-panel text-text rounded-3xl border border-white/10 p-0 w-[min(1200px,96vw)] h-[88vh] overflow-hidden">
+    <div class="flex items-center justify-between p-4 border-b border-white/10">
+        <h3 id="ad-title" class="font-display text-xl font-bold text-white"></h3>
+        <div class="flex items-center gap-3">
+            <a id="ad-full" href="#" target="_blank" rel="noopener" class="text-sm text-white/70 hover:text-white underline">Open full screen</a>
+            <button data-close class="px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white text-sm hover:bg-white/10" aria-label="Close">Close ✕</button>
+        </div>
+    </div>
+    <iframe id="ad-frame" title="Interactive app" class="w-full h-[calc(88vh-70px)] bg-white" loading="lazy"></iframe>
+</dialog>
+
+<footer class="border-t border-white/10 bg-panel/30 py-12">
+    <div class="max-w-[1440px] mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+        <span class="font-display font-bold text-lg text-white tracking-tight">Geometry Lab</span>
+        <p class="text-sm text-text/50">Form 3 Mathematics Curriculum. Designed for educators and students.</p>
+    </div>
+</footer>
+
+<script>
+const TOPICS = [
+  { id:'angles', code:'3.1', name:'Straight Lines and Angles', color:'cyan', symbol:'∠',
+    summary:'Explore the fundamentals of lines and angles with interactive visualisers.',
+    bullets:['Parallel and perpendicular lines','Angle types (acute, obtuse, reflex…)','Angle properties'],
+    goal:'Identify parallel and perpendicular lines, classify and estimate angles, and find missing angles.',
+    notes:[['Lines in the world','Railway tracks model parallel lines: they stay the same distance apart. The corner of a window models perpendicular lines, meeting at 90°.'],['Six kinds of angles','Acute: 0° < θ < 90°. Right: 90°. Obtuse: 90° < θ < 180°. Straight: 180°. Reflex: 180° < θ < 360°. Whole turn: 360°.'],['Angle relationships','Complementary angles add to 90°. Supplementary angles add to 180°. Angles around a point add to 360°. Vertically opposite angles are equal.'],['Parallel lines & a transversal','Corresponding angles are equal. Alternate interior angles are equal. Co-interior angles add to 180°. These rules need parallel lines.']],
+    example:'Two angles form a straight line. One is 65°. The missing angle is 180° − 65° = 115°.',
+    app:{ src:'apps/lines-angles.html', title:'Lines & Angles app' } },
+  { id:'pythagoras', code:'3.2', name:'Pythagoras Theorem', color:'magenta', symbol:'△',
+    summary:'Master finding the missing sides of right-angled triangles.',
+    bullets:['Right-angled triangles','Finding sides using the theorem','Real-world applications'],
+    goal:'Use Pythagoras’ theorem to calculate sides of right-angled triangles.',
+    notes:[['The right-angle rule','For a right-angled triangle, a² + b² = c². The hypotenuse c is opposite the right angle and is the longest side.'],['Find a missing side','Hypotenuse: c = √(a² + b²). Shorter side: a = √(c² − b²). Use lengths in the same unit.'],['Check the triangle first','Pythagoras’ theorem cannot be used for a non-right-angled triangle. Sides 4, 5 and 6 do not form a right angle: 4² + 5² ≠ 6².']],
+    example:'A ladder reaches 4 m up a wall, with its foot 3 m from the wall. Ladder length = √(3² + 4²) = 5 m.',
+    app:null },
+  { id:'planes', code:'3.3', name:'Perimeters and Areas of Planes', color:'lime', symbol:'▭',
+    summary:'Calculate boundaries and spaces of 2D shapes.',
+    bullets:['Rectangle, square, circle…','Parallelograms & trapeziums','Combined planes'],
+    goal:'Calculate perimeters and areas of common and combined plane shapes.',
+    notes:[['Rectangle & square','Rectangle: A = lw, P = 2(l + w). Square: A = s², P = 4s. Perimeter uses length units; area uses square units.'],['Triangle & parallelogram','Triangle: A = ½bh. Parallelogram: A = bh. The height is perpendicular to the base, not the sloping side.'],['Circle & trapezium','Circle: A = πr², circumference = 2πr. Trapezium: A = ½(a + b)h, where a and b are the parallel sides.'],['Combined planes','Split into familiar shapes and add their areas, or subtract a cut-out. Only the outside boundary counts for perimeter.']],
+    example:'An L-shape is a 6 × 5 cm rectangle with a 2 × 3 cm corner removed. Area = 30 − 6 = 24 cm². Perimeter = 22 cm.',
+    app:{ src:'apps/perimeter-area.html', title:'Perimeter & Area app' } },
+  { id:'solids', code:'3.4', name:'Surface Areas and Volumes of Solids', color:'violet', symbol:'⬢',
+    summary:'Interact with 3D shapes to understand volume and surface area.',
+    bullets:['Cube, cuboid, pyramid','Cylinder, cone, sphere','Combined solids & nets'],
+    goal:'Calculate surface areas and volumes of common and combined solids.',
+    notes:[['Cube & cuboid','Cube: SA = 6s², V = s³. Cuboid: SA = 2(lw + lh + wh), V = lwh.'],['Cylinder & cone','Cylinder: SA = 2πr² + 2πrh, V = πr²h. Cone: SA = πr² + πrℓ, V = ⅓πr²h, where ℓ = √(r² + h²).'],['Sphere & pyramid','Sphere: SA = 4πr², V = ⁴⁄₃πr³. Pyramid: V = ⅓Bh.'],['Combined solids','Add non-overlapping volumes. For exposed surface area, subtract hidden joined faces. Keep all lengths in one unit.']],
+    example:'Two 2 cm cubes joined face-to-face have volume 8 + 8 = 16 cm³. Exposed surface area = 24 + 24 − 2(4) = 40 cm².',
+    app:{ src:'apps/surface-area-3d.html', title:'Surface Area 3D app' } },
+  { id:'circular', code:'2.4', name:'Circular Measures', color:'white', symbol:'◯',
+    summary:'Deep dive into circle mathematics and measurements.',
+    bullets:['Degrees and radians','Arc length','Sector and segment area'],
+    goal:'Convert degrees and radians and calculate arc length, sector area and segment area.',
+    notes:[['Degrees ↔ radians','180° = π radians. Multiply degrees by π/180 to get radians. A full turn is 2π radians.'],['Parts of a circle','A radius joins the centre to the circle. A diameter equals 2r. A chord joins two points on the circle.'],['Sector & segment','A sector is bounded by two radii and an arc. A segment is bounded by a chord and an arc.'],['Circular formulas','With θ in radians: arc length s = rθ; sector area = ½r²θ; segment area = ½r²(θ − sin θ).']],
+    example:'A sector of radius 6 cm and angle 60° (π/3 rad) has arc length 6 × π/3 = 2π ≈ 6.28 cm.',
+    app:null }
+];
+
+const APPS = [
+  { title:'Lines & Angles Explorer', desc:'Interactive visualiser for parallel and perpendicular lines, angle types and angle laws.', src:'apps/lines-angles.html', icon:'∠', color:'text-cyan' },
+  { title:'Perimeter & Area Calculator', desc:'Story sliders, formulas, a step-by-step solver and graded practice for plane shapes.', src:'apps/perimeter-area.html', icon:'▭', color:'text-lime' },
+  { title:'Surface Area 3D Viewer', desc:'Rotate 3D solids and calculate surface area with a formula calculator and practice.', src:'apps/surface-area-3d.html', icon:'⬢', color:'text-violet' },
+  { title:'Solids Playground & Nets', desc:'Free-form 3D solids with volume, surface area and flat nets. Runs from the source code.', src:'https://github.com/FarahDina19/Geometry-Lab/tree/claude/laughing-dirac-qy5u8l/Geometry-Lab/app/simulation', icon:'◈', color:'text-magenta', external:true }
+];
+
+const tgrid = document.getElementById('topic-grid');
+TOPICS.forEach(t => {
+  const card = document.createElement('button');
+  card.className = 'text-left bg-panel rounded-3xl border border-white/10 p-8 card-hover relative overflow-hidden flex flex-col';
+  card.setAttribute('aria-haspopup','dialog');
+  card.innerHTML = `
+    <span class="absolute top-4 right-6 text-5xl opacity-20 text-${t.color}">${t.symbol}</span>
+    <span class="inline-block px-3 py-1 rounded-full bg-${t.color}/10 text-${t.color} text-xs font-bold mb-4 border border-${t.color}/20 w-max">${t.code}</span>
+    <h3 class="font-display text-2xl font-bold text-white mb-4">${t.name}</h3>
+    <p class="text-sm text-text/70 mb-6">${t.summary}</p>
+    <ul class="space-y-1 text-sm text-text/80 mb-6">${t.bullets.map(b => `<li>• ${b}</li>`).join('')}</ul>
+    <span class="mt-auto pt-4 border-t border-white/10 text-xs font-medium text-white/60">${t.app ? 'Notes + interactive app' : 'Notes · app coming soon'}</span>`;
+  card.addEventListener('click', () => openTopic(t, card));
+  tgrid.appendChild(card);
+});
+
+const agrid = document.getElementById('app-grid');
+APPS.forEach(a => {
+  const card = document.createElement('div');
+  card.className = 'bg-panel/50 rounded-3xl border border-white/10 p-2 backdrop-blur-sm';
+  card.innerHTML = `
+    <div class="aspect-video bg-base rounded-2xl border border-white/5 flex items-center justify-center relative overflow-hidden">
+      <div class="absolute inset-0 bg-glass-gradient"></div>
+      <span class="text-7xl ${a.color} opacity-40">${a.icon}</span>
+    </div>
+    <div class="p-6">
+      <h4 class="font-display font-bold text-xl text-white mb-2">${a.title}</h4>
+      <p class="text-sm text-text/70 mb-4">${a.desc}</p>
+      ${a.external
+        ? `<a href="${a.src}" target="_blank" rel="noopener" class="inline-block px-6 py-2 rounded-full bg-neon-gradient text-white font-bold text-sm">View source ↗</a>`
+        : `<button class="px-6 py-2 rounded-full bg-neon-gradient text-white font-bold text-sm">Launch app</button>`}
+      ${a.external ? '<p class="text-xs text-text/50 mt-3">Runs locally with npm run dev.</p>' : ''}
+    </div>`;
+  if (!a.external) card.querySelector('button').addEventListener('click', () => openApp(a));
+  agrid.appendChild(card);
+});
+
+const td = document.getElementById('topic-dialog');
+const ad = document.getElementById('app-dialog');
+let lastTrigger = null;
+
+function openTopic(t, trigger) {
+  lastTrigger = trigger;
+  document.getElementById('td-code').textContent = t.code;
+  document.getElementById('td-code').className = `inline-block px-3 py-1 rounded-full text-xs font-bold mb-2 bg-${t.color}/10 text-${t.color} border border-${t.color}/20`;
+  document.getElementById('td-title').textContent = t.name;
+  document.getElementById('td-goal').textContent = t.goal;
+  document.getElementById('td-notes').innerHTML = t.notes.map(([h,b]) => `<article class="rounded-2xl border border-white/10 p-5"><h4 class="font-display font-bold text-white mb-2">${h}</h4><p class="text-sm text-text/75">${b}</p></article>`).join('');
+  document.getElementById('td-example').textContent = t.example;
+  const appBox = document.getElementById('td-app');
+  appBox.innerHTML = '';
+  if (t.app) {
+    const f = document.createElement('iframe');
+    f.src = t.app.src; f.title = t.app.title; f.className = 'w-full h-[60vh] bg-white';
+    appBox.appendChild(f);
+  } else {
+    appBox.innerHTML = '<p class="p-8 text-text/70">This topic has notes only. Its interactive app is coming soon.</p>';
+  }
+  showTab('notes');
+  td.showModal();
+}
+
+function showTab(which) {
+  const notes = which === 'notes';
+  document.getElementById('tab-notes').setAttribute('aria-selected', notes);
+  document.getElementById('tab-app').setAttribute('aria-selected', !notes);
+  document.getElementById('panel-notes').hidden = !notes;
+  document.getElementById('panel-app').hidden = notes;
+}
+document.getElementById('tab-notes').addEventListener('click', () => showTab('notes'));
+document.getElementById('tab-app').addEventListener('click', () => showTab('app'));
+
+function openApp(a) {
+  lastTrigger = document.activeElement;
+  document.getElementById('ad-title').textContent = a.title;
+  document.getElementById('ad-frame').src = a.src;
+  document.getElementById('ad-full').href = a.src;
+  ad.showModal();
+}
+
+document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', e => e.target.closest('dialog').close()));
+[td, ad].forEach(d => {
+  d.addEventListener('click', e => { if (e.target === d) d.close(); });
+  d.addEventListener('close', () => { if (d === ad) document.getElementById('ad-frame').src = 'about:blank'; if (lastTrigger) lastTrigger.focus(); });
+});
+</script>
+</body>
+</html>
