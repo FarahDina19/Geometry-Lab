@@ -29,6 +29,7 @@ jobs:
           cache-dependency-path: Geometry-Lab/package-lock.json
 
       - name: Install dependencies
+        working-directory: Geometry-Lab
         run: npm run install:ci
 
       - name: Export Pages site
